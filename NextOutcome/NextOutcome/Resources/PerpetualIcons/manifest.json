@@ -1,0 +1,1622 @@
+[
+  {
+    "instrument_id": 1,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sp500/49ce27067964d39a-light.svg",
+    "file": "1-light.png",
+    "bytes": 5191,
+    "sha256": "c343f63949b466554144195ce6c65574013be7b4190e398aaec03ed1117c4f46",
+    "svg_sha256": "49ce27067964d39a45027d19c549ef7775b69fbcaa5abdb2018c49f80a07413c"
+  },
+  {
+    "instrument_id": 1,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sp500/49ce27067964d39a-dark.svg",
+    "file": "1-dark.png",
+    "bytes": 5191,
+    "sha256": "c343f63949b466554144195ce6c65574013be7b4190e398aaec03ed1117c4f46",
+    "svg_sha256": "49ce27067964d39a45027d19c549ef7775b69fbcaa5abdb2018c49f80a07413c"
+  },
+  {
+    "instrument_id": 2,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/gold/59f8c14646535cf9-light.svg",
+    "file": "2-light.png",
+    "bytes": 4180,
+    "sha256": "33e189f4778c40a0b8bd151b2e40301cce0a2025d63f1298629543a6d3df6530",
+    "svg_sha256": "59f8c14646535cf9518ec5501a23920215a260dc0f1d1cf590f5b07eb008e3f7"
+  },
+  {
+    "instrument_id": 2,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/gold/59f8c14646535cf9-dark.svg",
+    "file": "2-dark.png",
+    "bytes": 4180,
+    "sha256": "33e189f4778c40a0b8bd151b2e40301cce0a2025d63f1298629543a6d3df6530",
+    "svg_sha256": "59f8c14646535cf9518ec5501a23920215a260dc0f1d1cf590f5b07eb008e3f7"
+  },
+  {
+    "instrument_id": 3,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/wtioil/5a5d920df596be3a-light.svg",
+    "file": "3-light.png",
+    "bytes": 3272,
+    "sha256": "d13d4108ab30c8295ca88d49a52a1832501e5619365f8bc14db69e5e9542a1cb",
+    "svg_sha256": "5a5d920df596be3a93470e0c6ccebbac60c63fc5049d75f8a9dac33c40872856"
+  },
+  {
+    "instrument_id": 3,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/wtioil/5a5d920df596be3a-dark.svg",
+    "file": "3-dark.png",
+    "bytes": 3272,
+    "sha256": "d13d4108ab30c8295ca88d49a52a1832501e5619365f8bc14db69e5e9542a1cb",
+    "svg_sha256": "5a5d920df596be3a93470e0c6ccebbac60c63fc5049d75f8a9dac33c40872856"
+  },
+  {
+    "instrument_id": 4,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/nas100/7e5d8f966b658ebc-light.svg",
+    "file": "4-light.png",
+    "bytes": 3707,
+    "sha256": "7f1821c5fa9d7754a58e6f2d1e5b17d0f01352c7920a1f752be212f5806dc312",
+    "svg_sha256": "7e5d8f966b658ebc125c701739ca0358a1ad66029ce9347bd39595a7f24750cf"
+  },
+  {
+    "instrument_id": 4,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/nas100/7e5d8f966b658ebc-dark.svg",
+    "file": "4-dark.png",
+    "bytes": 3707,
+    "sha256": "7f1821c5fa9d7754a58e6f2d1e5b17d0f01352c7920a1f752be212f5806dc312",
+    "svg_sha256": "7e5d8f966b658ebc125c701739ca0358a1ad66029ce9347bd39595a7f24750cf"
+  },
+  {
+    "instrument_id": 5,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/silver/e6a96182ba0ed75d-light.svg",
+    "file": "5-light.png",
+    "bytes": 3862,
+    "sha256": "0f22a05bec30f0755dd4d13bb0b5aced64852c878c09449a9d850aa0939fc66b",
+    "svg_sha256": "e6a96182ba0ed75d3ba537014a06c8c1dfb8a57be39d04f1ecd20cf32f131717"
+  },
+  {
+    "instrument_id": 5,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/silver/e6a96182ba0ed75d-dark.svg",
+    "file": "5-dark.png",
+    "bytes": 3862,
+    "sha256": "0f22a05bec30f0755dd4d13bb0b5aced64852c878c09449a9d850aa0939fc66b",
+    "svg_sha256": "e6a96182ba0ed75d3ba537014a06c8c1dfb8a57be39d04f1ecd20cf32f131717"
+  },
+  {
+    "instrument_id": 6,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/btc/aad22ae358ad724b-light.svg",
+    "file": "6-light.png",
+    "bytes": 4222,
+    "sha256": "41feae2f8e93300f2122374b8be35fcf47f52c61b330da10eafec900307010b2",
+    "svg_sha256": "aad22ae358ad724b1b3587e7da26bb40e5170dfcd18a29b643babe183748c012"
+  },
+  {
+    "instrument_id": 6,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/btc/aad22ae358ad724b-dark.svg",
+    "file": "6-dark.png",
+    "bytes": 4222,
+    "sha256": "41feae2f8e93300f2122374b8be35fcf47f52c61b330da10eafec900307010b2",
+    "svg_sha256": "aad22ae358ad724b1b3587e7da26bb40e5170dfcd18a29b643babe183748c012"
+  },
+  {
+    "instrument_id": 7,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/eth/d32e31aad96e0f6a-light.svg",
+    "file": "7-light.png",
+    "bytes": 4936,
+    "sha256": "5382c99d5b0f06df8c5bdc79c21285303c9bdae822fd3a2662a7abd87477d782",
+    "svg_sha256": "d32e31aad96e0f6ac1da8469f816eae7b635d96f6e9160c94af6730f4fdb2cf9"
+  },
+  {
+    "instrument_id": 7,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/eth/d32e31aad96e0f6a-dark.svg",
+    "file": "7-dark.png",
+    "bytes": 4936,
+    "sha256": "5382c99d5b0f06df8c5bdc79c21285303c9bdae822fd3a2662a7abd87477d782",
+    "svg_sha256": "d32e31aad96e0f6ac1da8469f816eae7b635d96f6e9160c94af6730f4fdb2cf9"
+  },
+  {
+    "instrument_id": 8,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sol/b0dfd681cc76e9d7-light.svg",
+    "file": "8-light.png",
+    "bytes": 5673,
+    "sha256": "9614f8e952243a31313c7ec1c92a7dafa0c5483b07283ab36e86dc59eabeaf6b",
+    "svg_sha256": "b0dfd681cc76e9d70d7696526331bbcc1ee03ba25745bc0e7fb6b641bc4f74ad"
+  },
+  {
+    "instrument_id": 8,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sol/b0dfd681cc76e9d7-dark.svg",
+    "file": "8-dark.png",
+    "bytes": 5673,
+    "sha256": "9614f8e952243a31313c7ec1c92a7dafa0c5483b07283ab36e86dc59eabeaf6b",
+    "svg_sha256": "b0dfd681cc76e9d70d7696526331bbcc1ee03ba25745bc0e7fb6b641bc4f74ad"
+  },
+  {
+    "instrument_id": 9,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/spcx/7877a06e584f4207-light.svg",
+    "file": "9-light.png",
+    "bytes": 2953,
+    "sha256": "f131479b4b7c46e507d1f160cd94bc68aac236131f1cfd45fc8dc5b3287423c1",
+    "svg_sha256": "7877a06e584f4207c5010b04b43d9167b6c70c0db53e88bc6515421e942fe71c"
+  },
+  {
+    "instrument_id": 9,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/spcx/7877a06e584f4207-dark.svg",
+    "file": "9-dark.png",
+    "bytes": 2953,
+    "sha256": "f131479b4b7c46e507d1f160cd94bc68aac236131f1cfd45fc8dc5b3287423c1",
+    "svg_sha256": "7877a06e584f4207c5010b04b43d9167b6c70c0db53e88bc6515421e942fe71c"
+  },
+  {
+    "instrument_id": 10,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/hype/43f3eb1e19e0241d-light.svg",
+    "file": "10-light.png",
+    "bytes": 3749,
+    "sha256": "cd78ee60968876df18ab9d0c8c3952ba0383afc2b106d2b087b817e78cdc2ade",
+    "svg_sha256": "43f3eb1e19e0241d1a6c286c9907753b3ba6bc4522ac166f6a42f5c920ad97c7"
+  },
+  {
+    "instrument_id": 10,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/hype/7bc1abcad8f20d1e-dark.svg",
+    "file": "10-dark.png",
+    "bytes": 3883,
+    "sha256": "2d318a5e6784f9991aab0a04337ce5529822214679ecb82a35a5f71d549d62ce",
+    "svg_sha256": "7bc1abcad8f20d1e7a989ae30050b5020437ecbd074145f3d490659bac8e9131"
+  },
+  {
+    "instrument_id": 11,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/mu/0b3be98c069190ed-light.svg",
+    "file": "11-light.png",
+    "bytes": 1976,
+    "sha256": "c554dda09a71f22cae9dc20e4e89ef92a4b1001a4bb69d190af3eaae460182db",
+    "svg_sha256": "0b3be98c069190ed840906e062ad36e4a83932508c8e119163a31b7adc09abe3"
+  },
+  {
+    "instrument_id": 11,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/mu/10402b8c155c50f3-dark.svg",
+    "file": "11-dark.png",
+    "bytes": 2130,
+    "sha256": "df52911855f847488ea91c775b8f3dbd8a2cb64653e8d7718b03d6e9144415c7",
+    "svg_sha256": "10402b8c155c50f336646e126f738c695b8e38b2026faa9eea833733ed14ba18"
+  },
+  {
+    "instrument_id": 13,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/skhy/2eaf1890cf97e245-light.svg",
+    "file": "13-light.png",
+    "bytes": 6433,
+    "sha256": "147fad42f843e4a00beffaf2c245948bc1c64fc694130d1db4289e361b204b43",
+    "svg_sha256": "2eaf1890cf97e24512da244fd558dab2c081d23885b2e038d095cd7186f16b41"
+  },
+  {
+    "instrument_id": 13,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/skhy/2eaf1890cf97e245-dark.svg",
+    "file": "13-dark.png",
+    "bytes": 6433,
+    "sha256": "147fad42f843e4a00beffaf2c245948bc1c64fc694130d1db4289e361b204b43",
+    "svg_sha256": "2eaf1890cf97e24512da244fd558dab2c081d23885b2e038d095cd7186f16b41"
+  },
+  {
+    "instrument_id": 14,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/skhynix/2eaf1890cf97e245-light.svg",
+    "file": "14-light.png",
+    "bytes": 6433,
+    "sha256": "147fad42f843e4a00beffaf2c245948bc1c64fc694130d1db4289e361b204b43",
+    "svg_sha256": "2eaf1890cf97e24512da244fd558dab2c081d23885b2e038d095cd7186f16b41"
+  },
+  {
+    "instrument_id": 14,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/skhynix/2eaf1890cf97e245-dark.svg",
+    "file": "14-dark.png",
+    "bytes": 6433,
+    "sha256": "147fad42f843e4a00beffaf2c245948bc1c64fc694130d1db4289e361b204b43",
+    "svg_sha256": "2eaf1890cf97e24512da244fd558dab2c081d23885b2e038d095cd7186f16b41"
+  },
+  {
+    "instrument_id": 15,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/aapl/a38bb1160ce9b707-light.svg",
+    "file": "15-light.png",
+    "bytes": 2748,
+    "sha256": "495ba7031f68bb0aa8cd2237066f16e439c3d9d85d48f542cddb76ab24e79803",
+    "svg_sha256": "a38bb1160ce9b707f6115ca53fa31fe53df960dd6eb2abf6688148384bb86e3a"
+  },
+  {
+    "instrument_id": 15,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/aapl/b96160007116ed69-dark.svg",
+    "file": "15-dark.png",
+    "bytes": 3165,
+    "sha256": "4cde210371dfe59e6e1727f52fffd510df238437064d11586e9d60d7289ad38f",
+    "svg_sha256": "b96160007116ed69ad84ddd4ad565ba7f37e4429ac1fc45c11b952720c710405"
+  },
+  {
+    "instrument_id": 16,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/msft/b9a74a5f31ba8b2d-light.svg",
+    "file": "16-light.png",
+    "bytes": 813,
+    "sha256": "5dfe654d06c875c3128ee1aa8723f4195bd9a2a7a64e594851168469a434209a",
+    "svg_sha256": "b9a74a5f31ba8b2d7c6cec4a988f17777752198036d900e7ec1585c5fd7d8775"
+  },
+  {
+    "instrument_id": 16,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/msft/b9a74a5f31ba8b2d-dark.svg",
+    "file": "16-dark.png",
+    "bytes": 813,
+    "sha256": "5dfe654d06c875c3128ee1aa8723f4195bd9a2a7a64e594851168469a434209a",
+    "svg_sha256": "b9a74a5f31ba8b2d7c6cec4a988f17777752198036d900e7ec1585c5fd7d8775"
+  },
+  {
+    "instrument_id": 17,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/googl/a44d5648c7e82ec6-light.svg",
+    "file": "17-light.png",
+    "bytes": 6625,
+    "sha256": "e8058dd24803cdb358a7688cc22e6ee361e3e26ff3e212ffff1f2ec8175494ad",
+    "svg_sha256": "a44d5648c7e82ec61fdc6142cd92e1a021ef6f4094205bf2d2d2ef62a9602a6a"
+  },
+  {
+    "instrument_id": 17,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/googl/a44d5648c7e82ec6-dark.svg",
+    "file": "17-dark.png",
+    "bytes": 6625,
+    "sha256": "e8058dd24803cdb358a7688cc22e6ee361e3e26ff3e212ffff1f2ec8175494ad",
+    "svg_sha256": "a44d5648c7e82ec61fdc6142cd92e1a021ef6f4094205bf2d2d2ef62a9602a6a"
+  },
+  {
+    "instrument_id": 18,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/amzn/1d7f2052e2b6aed7-light.svg",
+    "file": "18-light.png",
+    "bytes": 4302,
+    "sha256": "652377e69fed743118854293155c96f7e54239ef10076a4d77790806ce5de8ce",
+    "svg_sha256": "1d7f2052e2b6aed735c1414283b5b362467fd0d5cacead073e1c028d99ede1c0"
+  },
+  {
+    "instrument_id": 18,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/amzn/785a8a81e8e11e37-dark.svg",
+    "file": "18-dark.png",
+    "bytes": 6268,
+    "sha256": "6e88ad71c7b48239832376f8b0e567af511440ddf4905788dd55454c6a7a7311",
+    "svg_sha256": "785a8a81e8e11e37730c25b5e5dea6cb23c8dcf90485e4cbbe3e506b50b0222b"
+  },
+  {
+    "instrument_id": 19,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/nvda/76a9e53aeea501d0-light.svg",
+    "file": "19-light.png",
+    "bytes": 4818,
+    "sha256": "0eccba3144bccf0580af1a34e4cf2bb4702938d9c8088620cfeebfcef38d99c9",
+    "svg_sha256": "76a9e53aeea501d0a00921fbd118d41aaa9aad15590eece1c10d391ec8ff747f"
+  },
+  {
+    "instrument_id": 19,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/nvda/76a9e53aeea501d0-dark.svg",
+    "file": "19-dark.png",
+    "bytes": 4818,
+    "sha256": "0eccba3144bccf0580af1a34e4cf2bb4702938d9c8088620cfeebfcef38d99c9",
+    "svg_sha256": "76a9e53aeea501d0a00921fbd118d41aaa9aad15590eece1c10d391ec8ff747f"
+  },
+  {
+    "instrument_id": 20,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/meta/a158add58fa64813-light.svg",
+    "file": "20-light.png",
+    "bytes": 7560,
+    "sha256": "918f24d3605c3d7df3e9a492d19a3d5cc8d32d47241e2a6d7ecb8c7967b0ee74",
+    "svg_sha256": "a158add58fa64813979a59ee18136f5f3ce88ebad1ec2a693699caa6664eeb16"
+  },
+  {
+    "instrument_id": 20,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/meta/a158add58fa64813-dark.svg",
+    "file": "20-dark.png",
+    "bytes": 7560,
+    "sha256": "918f24d3605c3d7df3e9a492d19a3d5cc8d32d47241e2a6d7ecb8c7967b0ee74",
+    "svg_sha256": "a158add58fa64813979a59ee18136f5f3ce88ebad1ec2a693699caa6664eeb16"
+  },
+  {
+    "instrument_id": 21,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/tsla/0838bd31c8a4fbfa-light.svg",
+    "file": "21-light.png",
+    "bytes": 5447,
+    "sha256": "3ca678dad7589b373db33414c313d2187314de23bcdc72a5bd30f6df9383d64d",
+    "svg_sha256": "0838bd31c8a4fbfa330846e81ee404b9a6e695fe2f7a0cd44550df0988ab4f40"
+  },
+  {
+    "instrument_id": 21,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/tsla/0838bd31c8a4fbfa-dark.svg",
+    "file": "21-dark.png",
+    "bytes": 5447,
+    "sha256": "3ca678dad7589b373db33414c313d2187314de23bcdc72a5bd30f6df9383d64d",
+    "svg_sha256": "0838bd31c8a4fbfa330846e81ee404b9a6e695fe2f7a0cd44550df0988ab4f40"
+  },
+  {
+    "instrument_id": 22,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/amd/c1592b7e495b4a6f-light.svg",
+    "file": "22-light.png",
+    "bytes": 2254,
+    "sha256": "562609aef251bbdb10ee2544fe94e03301416f1b4e5abb98b5e7ac4e907997c3",
+    "svg_sha256": "c1592b7e495b4a6ff8ff8bb63ffb29e93a6b87db0dcb26f0d4ac4f6e699d0df2"
+  },
+  {
+    "instrument_id": 22,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/amd/abd25cfeda4496cd-dark.svg",
+    "file": "22-dark.png",
+    "bytes": 2611,
+    "sha256": "eb223842c8cdccb7c5c8661b8b31a04b59bbe8293d7e87c3f2a9a2afcdb7775e",
+    "svg_sha256": "abd25cfeda4496cd79a75fbbadd6e931340ef0206f7ea99394e7f031f57e0cfa"
+  },
+  {
+    "instrument_id": 23,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/intc/bdf9506c82d1ea92-light.svg",
+    "file": "23-light.png",
+    "bytes": 2991,
+    "sha256": "40dc7c9e3d58b9bbbe2ca4fa2ea5d978ff6f51cdbb725ea96038fd23fe14c03c",
+    "svg_sha256": "bdf9506c82d1ea9291283badf71208b49859e878a3f0dbc23b6710a0852f974d"
+  },
+  {
+    "instrument_id": 23,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/intc/bdf9506c82d1ea92-dark.svg",
+    "file": "23-dark.png",
+    "bytes": 2991,
+    "sha256": "40dc7c9e3d58b9bbbe2ca4fa2ea5d978ff6f51cdbb725ea96038fd23fe14c03c",
+    "svg_sha256": "bdf9506c82d1ea9291283badf71208b49859e878a3f0dbc23b6710a0852f974d"
+  },
+  {
+    "instrument_id": 24,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/avgo/7c36c0d4c4afad38-light.svg",
+    "file": "24-light.png",
+    "bytes": 4482,
+    "sha256": "0dcf8eb014980188d0d273ea57c19904bd1ded77d565d9903e9f7d746337b15e",
+    "svg_sha256": "7c36c0d4c4afad38429af120a57a0036adb42c80c191e533c03a1a3fd97730f0"
+  },
+  {
+    "instrument_id": 24,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/avgo/7c36c0d4c4afad38-dark.svg",
+    "file": "24-dark.png",
+    "bytes": 4482,
+    "sha256": "0dcf8eb014980188d0d273ea57c19904bd1ded77d565d9903e9f7d746337b15e",
+    "svg_sha256": "7c36c0d4c4afad38429af120a57a0036adb42c80c191e533c03a1a3fd97730f0"
+  },
+  {
+    "instrument_id": 25,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/qcom/dcd98d6276c0ee46-light.svg",
+    "file": "25-light.png",
+    "bytes": 4678,
+    "sha256": "201491e44a99d33256005c6561c67b9e3e1aabcf2ac00cea1cceb5a8618c6663",
+    "svg_sha256": "dcd98d6276c0ee463783a3075b7ba51be874833a1d5d693cdd3df0241bf38a34"
+  },
+  {
+    "instrument_id": 25,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/qcom/dcd98d6276c0ee46-dark.svg",
+    "file": "25-dark.png",
+    "bytes": 4678,
+    "sha256": "201491e44a99d33256005c6561c67b9e3e1aabcf2ac00cea1cceb5a8618c6663",
+    "svg_sha256": "dcd98d6276c0ee463783a3075b7ba51be874833a1d5d693cdd3df0241bf38a34"
+  },
+  {
+    "instrument_id": 26,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/arm/290641180312654d-light.svg",
+    "file": "26-light.png",
+    "bytes": 3132,
+    "sha256": "2dd0ab46fdd3a1c98d0d581ca49f57007e0e1498d07030f2c1f77e90069688db",
+    "svg_sha256": "290641180312654ddf77ce22b6ded0dec250b7d3c6b5976d2b3ba8a6fa73ea9c"
+  },
+  {
+    "instrument_id": 26,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/arm/290641180312654d-dark.svg",
+    "file": "26-dark.png",
+    "bytes": 3132,
+    "sha256": "2dd0ab46fdd3a1c98d0d581ca49f57007e0e1498d07030f2c1f77e90069688db",
+    "svg_sha256": "290641180312654ddf77ce22b6ded0dec250b7d3c6b5976d2b3ba8a6fa73ea9c"
+  },
+  {
+    "instrument_id": 27,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/tsm/233d4075695a58ad-light.svg",
+    "file": "27-light.png",
+    "bytes": 14424,
+    "sha256": "dcf787679821d9914b6ad590dbdb999955e76c430cb27cd87e42a3d5cc4d5186",
+    "svg_sha256": "233d4075695a58ad9615eb6ae167c7a4c3da9a2de31afc43b7c30c72c2a952ee"
+  },
+  {
+    "instrument_id": 27,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/tsm/233d4075695a58ad-dark.svg",
+    "file": "27-dark.png",
+    "bytes": 14424,
+    "sha256": "dcf787679821d9914b6ad590dbdb999955e76c430cb27cd87e42a3d5cc4d5186",
+    "svg_sha256": "233d4075695a58ad9615eb6ae167c7a4c3da9a2de31afc43b7c30c72c2a952ee"
+  },
+  {
+    "instrument_id": 28,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/asml/c286e85057895b0c-light.svg",
+    "file": "28-light.png",
+    "bytes": 4386,
+    "sha256": "12765957d0b62cc86c12581e4c9bd06bc5c1f3088760210f1609945e40abf352",
+    "svg_sha256": "c286e85057895b0c883f70c12cd323c23a7c033c176ff6b01258ca68f36813c8"
+  },
+  {
+    "instrument_id": 28,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/asml/c286e85057895b0c-dark.svg",
+    "file": "28-dark.png",
+    "bytes": 4386,
+    "sha256": "12765957d0b62cc86c12581e4c9bd06bc5c1f3088760210f1609945e40abf352",
+    "svg_sha256": "c286e85057895b0c883f70c12cd323c23a7c033c176ff6b01258ca68f36813c8"
+  },
+  {
+    "instrument_id": 29,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sndk/d3f391a7676e9303-light.svg",
+    "file": "29-light.png",
+    "bytes": 3326,
+    "sha256": "ecf76df5a38cce196e8eb5f202a1bfc69b69e29c460fbfcafd8c8fbd7ac45a80",
+    "svg_sha256": "d3f391a7676e9303f3dc7e3c467739f8f4436f626c7a57b462027ba7528e4c60"
+  },
+  {
+    "instrument_id": 29,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sndk/d3f391a7676e9303-dark.svg",
+    "file": "29-dark.png",
+    "bytes": 3326,
+    "sha256": "ecf76df5a38cce196e8eb5f202a1bfc69b69e29c460fbfcafd8c8fbd7ac45a80",
+    "svg_sha256": "d3f391a7676e9303f3dc7e3c467739f8f4436f626c7a57b462027ba7528e4c60"
+  },
+  {
+    "instrument_id": 30,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/dram/7fb0248194d4c85f-light.svg",
+    "file": "30-light.png",
+    "bytes": 3585,
+    "sha256": "84d0113349a8a4389465b7aebb9503241255876ad2d351a15586f1c894439ae1",
+    "svg_sha256": "7fb0248194d4c85f4a444e40c57614b746932a4e868d00ad5f206daa9c13d835"
+  },
+  {
+    "instrument_id": 30,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/dram/7fb0248194d4c85f-dark.svg",
+    "file": "30-dark.png",
+    "bytes": 3585,
+    "sha256": "84d0113349a8a4389465b7aebb9503241255876ad2d351a15586f1c894439ae1",
+    "svg_sha256": "7fb0248194d4c85f4a444e40c57614b746932a4e868d00ad5f206daa9c13d835"
+  },
+  {
+    "instrument_id": 31,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pump/707add13f5acff4e-light.svg",
+    "file": "31-light.png",
+    "bytes": 10756,
+    "sha256": "f8b548889c54caed2a1c254b12c14f74555ee3a5a64f2cce522648d879102044",
+    "svg_sha256": "707add13f5acff4ef0f4cc0c0ab2ae48ca2d9e1d01f72213439e28a2fad1746a"
+  },
+  {
+    "instrument_id": 31,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pump/707add13f5acff4e-dark.svg",
+    "file": "31-dark.png",
+    "bytes": 10756,
+    "sha256": "f8b548889c54caed2a1c254b12c14f74555ee3a5a64f2cce522648d879102044",
+    "svg_sha256": "707add13f5acff4ef0f4cc0c0ab2ae48ca2d9e1d01f72213439e28a2fad1746a"
+  },
+  {
+    "instrument_id": 32,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/zec/61659a7ca1ef5f43-light.svg",
+    "file": "32-light.png",
+    "bytes": 9306,
+    "sha256": "05690af53ba717b268054a67dd395e96161376ba9a6bd3b975bba5df1224b879",
+    "svg_sha256": "61659a7ca1ef5f43d591f470b09f85b2a27578307872bbf8246d9ff44ff7e9ad"
+  },
+  {
+    "instrument_id": 32,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/zec/61659a7ca1ef5f43-dark.svg",
+    "file": "32-dark.png",
+    "bytes": 9306,
+    "sha256": "05690af53ba717b268054a67dd395e96161376ba9a6bd3b975bba5df1224b879",
+    "svg_sha256": "61659a7ca1ef5f43d591f470b09f85b2a27578307872bbf8246d9ff44ff7e9ad"
+  },
+  {
+    "instrument_id": 33,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/xrp/baabda23e17bc6d2-light.svg",
+    "file": "33-light.png",
+    "bytes": 6727,
+    "sha256": "cd4ef7d86b35885a5564ad4cd7f2155a9ad173e44fb58bc508a608e1a2366cec",
+    "svg_sha256": "baabda23e17bc6d2631e9d5d3c6ee233d4b4c8564ab07ac4c69af5de63c05930"
+  },
+  {
+    "instrument_id": 33,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/xrp/26cd4be7d51b1e3f-dark.svg",
+    "file": "33-dark.png",
+    "bytes": 3658,
+    "sha256": "26cdeafa21124544368127489e21bc043de87c568d02bc1032942ec82a4d3812",
+    "svg_sha256": "26cd4be7d51b1e3f181316c9d1f7e861a6f059d1f398a6506f6f0326d4e3f7e0"
+  },
+  {
+    "instrument_id": 34,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/lit/23a21530acdfb69c-light.svg",
+    "file": "34-light.png",
+    "bytes": 2592,
+    "sha256": "17d7c58f327cffe9f654a656d821f2c995796af57a52aec49bbee532fc69b818",
+    "svg_sha256": "23a21530acdfb69cff943c61e86201509abd4f3d5286448bd734fb71bf403a90"
+  },
+  {
+    "instrument_id": 34,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/lit/182a3b7ae629d737-dark.svg",
+    "file": "34-dark.png",
+    "bytes": 2588,
+    "sha256": "aee1b9a566337b0f77c315819f32639500f5cd57de122a8ac1cf4d0c2ec2ba64",
+    "svg_sha256": "182a3b7ae629d73724b17c1d8d8e8a1606cff952a53c4d6a83af7979e1a64e7e"
+  },
+  {
+    "instrument_id": 35,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/kpepe/bc0c17526fbe7d0b-light.svg",
+    "file": "35-light.png",
+    "bytes": 39322,
+    "sha256": "d90df75a62887383f2c533a707616391b7c1c29bf0d7a85de99da41e30150b76",
+    "svg_sha256": "bc0c17526fbe7d0b94409a7e953e76d48eba9a2c529bfc8403ecb5bf61dadf29"
+  },
+  {
+    "instrument_id": 35,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/kpepe/bc0c17526fbe7d0b-dark.svg",
+    "file": "35-dark.png",
+    "bytes": 39322,
+    "sha256": "d90df75a62887383f2c533a707616391b7c1c29bf0d7a85de99da41e30150b76",
+    "svg_sha256": "bc0c17526fbe7d0b94409a7e953e76d48eba9a2c529bfc8403ecb5bf61dadf29"
+  },
+  {
+    "instrument_id": 36,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/hood/b4bbe8eb85c01202-light.svg",
+    "file": "36-light.png",
+    "bytes": 3846,
+    "sha256": "074cc0b50fce17995c7b0b0e2e7dd0c3c8828000766a1f3c4fa595280a63d0f1",
+    "svg_sha256": "b4bbe8eb85c01202951eb84c5ed52ea048c89f873f10b47d475e5d7734dd08dd"
+  },
+  {
+    "instrument_id": 36,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/hood/b4bbe8eb85c01202-dark.svg",
+    "file": "36-dark.png",
+    "bytes": 3846,
+    "sha256": "074cc0b50fce17995c7b0b0e2e7dd0c3c8828000766a1f3c4fa595280a63d0f1",
+    "svg_sha256": "b4bbe8eb85c01202951eb84c5ed52ea048c89f873f10b47d475e5d7734dd08dd"
+  },
+  {
+    "instrument_id": 37,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/mstr/c22a75e40964fbc8-light.svg",
+    "file": "37-light.png",
+    "bytes": 2299,
+    "sha256": "661d4e6598cdadd8576cdb9be6c454f7b2b68c1858ed4b31060510ccba060ba2",
+    "svg_sha256": "c22a75e40964fbc84bf00557b114fd1f0ef7072adc9a89c2b8ae3dd3cf1a0cbc"
+  },
+  {
+    "instrument_id": 37,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/mstr/c22a75e40964fbc8-dark.svg",
+    "file": "37-dark.png",
+    "bytes": 2299,
+    "sha256": "661d4e6598cdadd8576cdb9be6c454f7b2b68c1858ed4b31060510ccba060ba2",
+    "svg_sha256": "c22a75e40964fbc84bf00557b114fd1f0ef7072adc9a89c2b8ae3dd3cf1a0cbc"
+  },
+  {
+    "instrument_id": 38,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/strc/7c5d3a20998e2944-light.svg",
+    "file": "38-light.png",
+    "bytes": 3943,
+    "sha256": "7a4a9748b23565029a80640292e05cbf050a412a4825bcb6056039beb5b23c98",
+    "svg_sha256": "7c5d3a20998e29442b27a8d687d6f475fbba1532b5d80cfcaf3c7009f1870d46"
+  },
+  {
+    "instrument_id": 38,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/strc/7c5d3a20998e2944-dark.svg",
+    "file": "38-dark.png",
+    "bytes": 3943,
+    "sha256": "7a4a9748b23565029a80640292e05cbf050a412a4825bcb6056039beb5b23c98",
+    "svg_sha256": "7c5d3a20998e29442b27a8d687d6f475fbba1532b5d80cfcaf3c7009f1870d46"
+  },
+  {
+    "instrument_id": 39,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/crcl/2a8761373c87b6a6-light.svg",
+    "file": "39-light.png",
+    "bytes": 12834,
+    "sha256": "35b22e4ec4d663aadb8f64ee80f21cd048f11723357fe1b5d7e747c94eaed457",
+    "svg_sha256": "2a8761373c87b6a662896ad8e308a5d04bbdde39fcd3957d3a7fb3c06b358eb2"
+  },
+  {
+    "instrument_id": 39,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/crcl/2a8761373c87b6a6-dark.svg",
+    "file": "39-dark.png",
+    "bytes": 12834,
+    "sha256": "35b22e4ec4d663aadb8f64ee80f21cd048f11723357fe1b5d7e747c94eaed457",
+    "svg_sha256": "2a8761373c87b6a662896ad8e308a5d04bbdde39fcd3957d3a7fb3c06b358eb2"
+  },
+  {
+    "instrument_id": 40,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/coin/358079a0f6c038c8-light.svg",
+    "file": "40-light.png",
+    "bytes": 4243,
+    "sha256": "4a1834de94cbae63499436f8712ae2c30648d8b47764b976aca2e421ef353cfb",
+    "svg_sha256": "358079a0f6c038c82145fe3fdfe5f7cd7d97643dd21b9444cc0a0206e3d6fae5"
+  },
+  {
+    "instrument_id": 40,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/coin/358079a0f6c038c8-dark.svg",
+    "file": "40-dark.png",
+    "bytes": 4243,
+    "sha256": "4a1834de94cbae63499436f8712ae2c30648d8b47764b976aca2e421ef353cfb",
+    "svg_sha256": "358079a0f6c038c82145fe3fdfe5f7cd7d97643dd21b9444cc0a0206e3d6fae5"
+  },
+  {
+    "instrument_id": 41,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/rklb/6581da86cbc2866c-light.svg",
+    "file": "41-light.png",
+    "bytes": 2868,
+    "sha256": "efcc04ddf83674e422d5413e1c5fcb8debe51720b50d47832a2661165a9d0b32",
+    "svg_sha256": "6581da86cbc2866c5e607f2088647141c54add618aa6936f3ddd87d660533e1b"
+  },
+  {
+    "instrument_id": 41,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/rklb/5aaaec403dd399c7-dark.svg",
+    "file": "41-dark.png",
+    "bytes": 2239,
+    "sha256": "ae553c81b0e8cd7eaa03369f176088c6b955d99dd80b4458838752c8c2bf25b5",
+    "svg_sha256": "5aaaec403dd399c7356b97c7ed336846b38e65e7778cc98f2d402c632bc7df3a"
+  },
+  {
+    "instrument_id": 42,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/lite/61ce8b781b8858e8-light.svg",
+    "file": "42-light.png",
+    "bytes": 5781,
+    "sha256": "dc6f22a625d5ea65358242b678c1480536a0ed258586e2560522404b7699ae4b",
+    "svg_sha256": "61ce8b781b8858e8ad05e95275d0f64be9c825825e2786d752e34f346d0f3e91"
+  },
+  {
+    "instrument_id": 42,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/lite/61ce8b781b8858e8-dark.svg",
+    "file": "42-dark.png",
+    "bytes": 5781,
+    "sha256": "dc6f22a625d5ea65358242b678c1480536a0ed258586e2560522404b7699ae4b",
+    "svg_sha256": "61ce8b781b8858e8ad05e95275d0f64be9c825825e2786d752e34f346d0f3e91"
+  },
+  {
+    "instrument_id": 43,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/nbis/122ede0f219baafb-light.svg",
+    "file": "43-light.png",
+    "bytes": 2815,
+    "sha256": "b1e6e7f19de1724008824120aeceb0141ac4afc8d49ae9386e3a04c150bcb83c",
+    "svg_sha256": "122ede0f219baafb6b5a9a2cbc6b9aac7b6212bc3fb0c9242df3b815b82407be"
+  },
+  {
+    "instrument_id": 43,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/nbis/122ede0f219baafb-dark.svg",
+    "file": "43-dark.png",
+    "bytes": 2815,
+    "sha256": "b1e6e7f19de1724008824120aeceb0141ac4afc8d49ae9386e3a04c150bcb83c",
+    "svg_sha256": "122ede0f219baafb6b5a9a2cbc6b9aac7b6212bc3fb0c9242df3b815b82407be"
+  },
+  {
+    "instrument_id": 44,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/orcl/8e4faee950f7a553-light.svg",
+    "file": "44-light.png",
+    "bytes": 4646,
+    "sha256": "df0ec0d240aa925fe5892a79200b4be8b80ede7d31bbf5bb1fa3e141d5c26a0e",
+    "svg_sha256": "8e4faee950f7a553bc903aebe63d0bd7289194a5186e16ba2165f5d9eb8cc903"
+  },
+  {
+    "instrument_id": 44,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/orcl/06a5a5ad2cf436af-dark.svg",
+    "file": "44-dark.png",
+    "bytes": 3413,
+    "sha256": "8c3a42c5faa9f8fe4a0cb7a079721f3c325b360716ef5eb902255aa86a05c6a4",
+    "svg_sha256": "06a5a5ad2cf436aface8bd61e1d76c2a050c5fb188d15738b5c16726bab25f57"
+  },
+  {
+    "instrument_id": 45,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pltr/33e3915abfacdda3-light.svg",
+    "file": "45-light.png",
+    "bytes": 4312,
+    "sha256": "2631b729c0dcb93ec1f57167496e0c0775c4777a6f3b0130df5973c96a7e2039",
+    "svg_sha256": "33e3915abfacdda32e396ec72a6cbf140c25f96022f36e84e2ca712468d86742"
+  },
+  {
+    "instrument_id": 45,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pltr/e2656d60dee1f85a-dark.svg",
+    "file": "45-dark.png",
+    "bytes": 5360,
+    "sha256": "348a9ef715d2d85578bb6a18844b4fb999ed0d24cdcb3b97f31259051dccf0dd",
+    "svg_sha256": "e2656d60dee1f85a53ea7c8bba69fdee755a1a5da2c1c2b471e89314add01f7b"
+  },
+  {
+    "instrument_id": 46,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/brentoil/5a5d920df596be3a-light.svg",
+    "file": "46-light.png",
+    "bytes": 3272,
+    "sha256": "d13d4108ab30c8295ca88d49a52a1832501e5619365f8bc14db69e5e9542a1cb",
+    "svg_sha256": "5a5d920df596be3a93470e0c6ccebbac60c63fc5049d75f8a9dac33c40872856"
+  },
+  {
+    "instrument_id": 46,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/brentoil/5a5d920df596be3a-dark.svg",
+    "file": "46-dark.png",
+    "bytes": 3272,
+    "sha256": "d13d4108ab30c8295ca88d49a52a1832501e5619365f8bc14db69e5e9542a1cb",
+    "svg_sha256": "5a5d920df596be3a93470e0c6ccebbac60c63fc5049d75f8a9dac33c40872856"
+  },
+  {
+    "instrument_id": 47,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/baba/455c60c6f007d8cd-light.svg",
+    "file": "47-light.png",
+    "bytes": 4562,
+    "sha256": "3d21d632fb484c544aa3b60ae87566c2f0f7a5c19f0c10841b7a84027c727e1c",
+    "svg_sha256": "455c60c6f007d8cd03e2a31755ec23523a1c89a228aaaf7ba8b574245fbbc50f"
+  },
+  {
+    "instrument_id": 47,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/baba/455c60c6f007d8cd-dark.svg",
+    "file": "47-dark.png",
+    "bytes": 4562,
+    "sha256": "3d21d632fb484c544aa3b60ae87566c2f0f7a5c19f0c10841b7a84027c727e1c",
+    "svg_sha256": "455c60c6f007d8cd03e2a31755ec23523a1c89a228aaaf7ba8b574245fbbc50f"
+  },
+  {
+    "instrument_id": 48,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/zm/62f93fb8bbc5ba06-light.svg",
+    "file": "48-light.png",
+    "bytes": 2155,
+    "sha256": "14a9f8ea3de69c3825d0bd73d5fd797c825ca955531afd62e94eb343c320f2c2",
+    "svg_sha256": "62f93fb8bbc5ba06d9b4defc68c72f7d77d009bd46dfd27f05741497026f3741"
+  },
+  {
+    "instrument_id": 48,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/zm/62f93fb8bbc5ba06-dark.svg",
+    "file": "48-dark.png",
+    "bytes": 2155,
+    "sha256": "14a9f8ea3de69c3825d0bd73d5fd797c825ca955531afd62e94eb343c320f2c2",
+    "svg_sha256": "62f93fb8bbc5ba06d9b4defc68c72f7d77d009bd46dfd27f05741497026f3741"
+  },
+  {
+    "instrument_id": 49,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/dell/e3b7fc2911b6a772-light.svg",
+    "file": "49-light.png",
+    "bytes": 3449,
+    "sha256": "22875ee23df0a567353590c8e5f53065955905df1e4bf25d641a8efc7af61c0f",
+    "svg_sha256": "e3b7fc2911b6a772e14f1cd01645381fafc4d9c9aefb611b5f9738c2606213cf"
+  },
+  {
+    "instrument_id": 49,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/dell/e3b7fc2911b6a772-dark.svg",
+    "file": "49-dark.png",
+    "bytes": 3449,
+    "sha256": "22875ee23df0a567353590c8e5f53065955905df1e4bf25d641a8efc7af61c0f",
+    "svg_sha256": "e3b7fc2911b6a772e14f1cd01645381fafc4d9c9aefb611b5f9738c2606213cf"
+  },
+  {
+    "instrument_id": 50,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/cxmt/483a31d76df2d154-light.svg",
+    "file": "50-light.png",
+    "bytes": 4815,
+    "sha256": "b3fa98d0351b02b9cf206843501b315fbf5240129287b1da88820fd1ab859119",
+    "svg_sha256": "483a31d76df2d1541fc54dec1b81a48c4e0f6b39a53bbfd6b1015ddd5ef9dbe5"
+  },
+  {
+    "instrument_id": 50,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/cxmt/92c6ab23a67f422c-dark.svg",
+    "file": "50-dark.png",
+    "bytes": 4612,
+    "sha256": "480316a2d1cc08c69c95a5fdfdc53310059d848960234fe49b00e50bde100635",
+    "svg_sha256": "92c6ab23a67f422cd4f68b94ffa447efc8cbe525589d111ac8610e982861089f"
+  },
+  {
+    "instrument_id": 52,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/samsung/e9adfd2126f7d5c5-light.svg",
+    "file": "52-light.png",
+    "bytes": 3244,
+    "sha256": "9de495d2800ed3fc17631023c01ec057fef5c9b0f6ae8ead3a8fd8029834dcf6",
+    "svg_sha256": "e9adfd2126f7d5c569e4063dfd176c33e7ee060626058374aebf91313fe5c7ff"
+  },
+  {
+    "instrument_id": 52,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/samsung/142ad77f785799d6-dark.svg",
+    "file": "52-dark.png",
+    "bytes": 2624,
+    "sha256": "7382921fe5df8fe16c1855dca1e069c9170ec4e9c61aba8814a26eace43b9e74",
+    "svg_sha256": "142ad77f785799d6fbec459599d29513845177498da2d200493583192d5830d4"
+  },
+  {
+    "instrument_id": 53,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/crwv/400673989568f7c2-light.svg",
+    "file": "53-light.png",
+    "bytes": 4321,
+    "sha256": "f68bab77977127d3a01c0a5415cbe3d8c15ec68a7f5293a0da2fe3a5606c1a64",
+    "svg_sha256": "400673989568f7c2f224f142daa67cc540114b8afea04ad66822b62de612c03c"
+  },
+  {
+    "instrument_id": 53,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/crwv/af4b6f62f0180e2d-dark.svg",
+    "file": "53-dark.png",
+    "bytes": 4529,
+    "sha256": "60182e883744df471e4d8ede7530b6569d7c1dc386bc8d00f2411fc420e02441",
+    "svg_sha256": "af4b6f62f0180e2de953aaed8ac07edccff0dad64dd32271d21b830528654c32"
+  },
+  {
+    "instrument_id": 54,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/aave/277927787a83c4a2-light.svg",
+    "file": "54-light.png",
+    "bytes": 3975,
+    "sha256": "c64428d457dd59b90266038da833fb004928ed5f1b4daebb47178f2a1a04e484",
+    "svg_sha256": "277927787a83c4a2119facd78c209b5b6c5f9121279ac3641ecd975a264a0166"
+  },
+  {
+    "instrument_id": 54,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/aave/277927787a83c4a2-dark.svg",
+    "file": "54-dark.png",
+    "bytes": 3975,
+    "sha256": "c64428d457dd59b90266038da833fb004928ed5f1b4daebb47178f2a1a04e484",
+    "svg_sha256": "277927787a83c4a2119facd78c209b5b6c5f9121279ac3641ecd975a264a0166"
+  },
+  {
+    "instrument_id": 55,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/uni/afe522ef68d32323-light.svg",
+    "file": "55-light.png",
+    "bytes": 7388,
+    "sha256": "94556ec85c6736bcf987ff43730bbf102049f30b9c264f403aa840e630e20de1",
+    "svg_sha256": "afe522ef68d323234534f517b6648218a61aaebc4a41f40e587bf9f632c40a1d"
+  },
+  {
+    "instrument_id": 55,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/uni/afe522ef68d32323-dark.svg",
+    "file": "55-dark.png",
+    "bytes": 7388,
+    "sha256": "94556ec85c6736bcf987ff43730bbf102049f30b9c264f403aa840e630e20de1",
+    "svg_sha256": "afe522ef68d323234534f517b6648218a61aaebc4a41f40e587bf9f632c40a1d"
+  },
+  {
+    "instrument_id": 56,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/wld/c9f12beefe0dd641-light.svg",
+    "file": "56-light.png",
+    "bytes": 3740,
+    "sha256": "25a5faacab4085e0a5b7bdf0f24da89113eb427a10bce3a7efc22033ef58ed98",
+    "svg_sha256": "c9f12beefe0dd64109fe24c738c24653597eddc9ca5bf45675f8995b92b27de0"
+  },
+  {
+    "instrument_id": 56,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/wld/c84705146e236eef-dark.svg",
+    "file": "56-dark.png",
+    "bytes": 4560,
+    "sha256": "1c33c6bb6154cb67232b3744e0d22f24080998159033042c4c4ecbf3dc487a3a",
+    "svg_sha256": "c84705146e236eefa743597090a516e1b56fdb9c938b2eecdb999f88e3c02b0c"
+  },
+  {
+    "instrument_id": 57,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/near/bede602b0871171b-light.svg",
+    "file": "57-light.png",
+    "bytes": 3622,
+    "sha256": "c89b50575f137e88937ed923ad7a33b02f96b8bb0261e7cb3add73196b1c462c",
+    "svg_sha256": "bede602b0871171b65381e29f56bda61e5db719cebf01443f0e79f639ed8540d"
+  },
+  {
+    "instrument_id": 57,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/near/d89120bd8268ea55-dark.svg",
+    "file": "57-dark.png",
+    "bytes": 4215,
+    "sha256": "99f3856cb02afd454204ab0538fffdb18be2816fb718353584a5e1d6ffcfb352",
+    "svg_sha256": "d89120bd8268ea55b6adca5bcd85700f11ebf912c88d8d9d914319f4c8237cd5"
+  },
+  {
+    "instrument_id": 58,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/kshib/60af06880c63f64b-light.svg",
+    "file": "58-light.png",
+    "bytes": 12029,
+    "sha256": "acc9d9e7d03fa56e6dcd0e5dbc0185a4f3cdae3fc39939c7d193f9656d3c1a72",
+    "svg_sha256": "60af06880c63f64b70fce3bc00c07231aa5663055086f31714c653bbeac12380"
+  },
+  {
+    "instrument_id": 58,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/kshib/60af06880c63f64b-dark.svg",
+    "file": "58-dark.png",
+    "bytes": 12029,
+    "sha256": "acc9d9e7d03fa56e6dcd0e5dbc0185a4f3cdae3fc39939c7d193f9656d3c1a72",
+    "svg_sha256": "60af06880c63f64b70fce3bc00c07231aa5663055086f31714c653bbeac12380"
+  },
+  {
+    "instrument_id": 59,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/fartcoin/3e41af60be4e1081-light.svg",
+    "file": "59-light.png",
+    "bytes": 5617,
+    "sha256": "994c4eb0a4b465b0fe89aa2b658eaecbd39bd9d789ccec997e3f3d8882a6e059",
+    "svg_sha256": "3e41af60be4e108178a75c26afa9608be1c2b02682a05969e77debd93b03729c"
+  },
+  {
+    "instrument_id": 59,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/fartcoin/3e41af60be4e1081-dark.svg",
+    "file": "59-dark.png",
+    "bytes": 5617,
+    "sha256": "994c4eb0a4b465b0fe89aa2b658eaecbd39bd9d789ccec997e3f3d8882a6e059",
+    "svg_sha256": "3e41af60be4e108178a75c26afa9608be1c2b02682a05969e77debd93b03729c"
+  },
+  {
+    "instrument_id": 60,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/doge/0dcaf720c3c69d99-light.svg",
+    "file": "60-light.png",
+    "bytes": 21576,
+    "sha256": "82c39d44f0e907f258d0406b0b249f8aec0fc8b06e8a24f0d5998860e6037c67",
+    "svg_sha256": "0dcaf720c3c69d99d1635534d2c79442732d5c7d578bdd30980a2a90d125e49f"
+  },
+  {
+    "instrument_id": 60,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/doge/0dcaf720c3c69d99-dark.svg",
+    "file": "60-dark.png",
+    "bytes": 21576,
+    "sha256": "82c39d44f0e907f258d0406b0b249f8aec0fc8b06e8a24f0d5998860e6037c67",
+    "svg_sha256": "0dcaf720c3c69d99d1635534d2c79442732d5c7d578bdd30980a2a90d125e49f"
+  },
+  {
+    "instrument_id": 61,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ena/638cc7bae7a64cd3-light.svg",
+    "file": "61-light.png",
+    "bytes": 12767,
+    "sha256": "6aec7dcc842d73ac89dfa85fda9121862d5adee80b36949e198e4b710fb1fbcf",
+    "svg_sha256": "638cc7bae7a64cd3b4801127c85d8ad97787a49be766b8f8d884af26166758e8"
+  },
+  {
+    "instrument_id": 61,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ena/638cc7bae7a64cd3-dark.svg",
+    "file": "61-dark.png",
+    "bytes": 12767,
+    "sha256": "6aec7dcc842d73ac89dfa85fda9121862d5adee80b36949e198e4b710fb1fbcf",
+    "svg_sha256": "638cc7bae7a64cd3b4801127c85d8ad97787a49be766b8f8d884af26166758e8"
+  },
+  {
+    "instrument_id": 62,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ondo/85ccee7bd5a9fce8-light.svg",
+    "file": "62-light.png",
+    "bytes": 5254,
+    "sha256": "e3bca25dcfd6da58019620a67f928b2537c09a3a2866b666d29158d5cb88a32e",
+    "svg_sha256": "85ccee7bd5a9fce88be791309964de43e5581fd8343aff30ff68bd76489f0f19"
+  },
+  {
+    "instrument_id": 62,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ondo/19691e917dfced98-dark.svg",
+    "file": "62-dark.png",
+    "bytes": 4560,
+    "sha256": "1c33c6bb6154cb67232b3744e0d22f24080998159033042c4c4ecbf3dc487a3a",
+    "svg_sha256": "19691e917dfced98b8613ae147eee1d50dc2b0ce8c54a0de58cbc49d0c2ea739"
+  },
+  {
+    "instrument_id": 63,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sui/84db4154f5ee543c-light.svg",
+    "file": "63-light.png",
+    "bytes": 5804,
+    "sha256": "9b1176dfa496d5332d8b06b95d3c0aa7a2f0ccf1cda4451208e840fe6c261997",
+    "svg_sha256": "84db4154f5ee543c360165f5a56327ac245652ca84917f3912a38a1f8842adfe"
+  },
+  {
+    "instrument_id": 63,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/sui/84db4154f5ee543c-dark.svg",
+    "file": "63-dark.png",
+    "bytes": 5804,
+    "sha256": "9b1176dfa496d5332d8b06b95d3c0aa7a2f0ccf1cda4451208e840fe6c261997",
+    "svg_sha256": "84db4154f5ee543c360165f5a56327ac245652ca84917f3912a38a1f8842adfe"
+  },
+  {
+    "instrument_id": 64,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/vvv/1e7663d9195793b9-light.svg",
+    "file": "64-light.png",
+    "bytes": 9426,
+    "sha256": "646e35f0a6d7ffb15189eb46f4a1618c048ef480961cc8614bb9bd5bb571b1ac",
+    "svg_sha256": "1e7663d9195793b9d11d589ccd9ea5f7d82f03ce14b09e0901fea0915b7f5404"
+  },
+  {
+    "instrument_id": 64,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/vvv/1e7663d9195793b9-dark.svg",
+    "file": "64-dark.png",
+    "bytes": 9426,
+    "sha256": "646e35f0a6d7ffb15189eb46f4a1618c048ef480961cc8614bb9bd5bb571b1ac",
+    "svg_sha256": "1e7663d9195793b9d11d589ccd9ea5f7d82f03ce14b09e0901fea0915b7f5404"
+  },
+  {
+    "instrument_id": 65,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/tao/4386c7a471720338-light.svg",
+    "file": "65-light.png",
+    "bytes": 2268,
+    "sha256": "5c0a85af1700d76fda9c95b5262e605fc70876f6b5491aa3e4213c60dbf164d8",
+    "svg_sha256": "4386c7a4717203380e09c6b85a855004bfccdca5aaec5846af612df6abd44fab"
+  },
+  {
+    "instrument_id": 65,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/tao/d381024da2721f8f-dark.svg",
+    "file": "65-dark.png",
+    "bytes": 1830,
+    "sha256": "2bd97f03d217391e751df0fa1667bf85dedd8ebbd8b8682b392599d0209dd59a",
+    "svg_sha256": "d381024da2721f8fcf1bdce4af16aa65d07c9ec405b8368bc038ebe218bb37de"
+  },
+  {
+    "instrument_id": 66,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ada/e4cd3f55c4e2b464-light.svg",
+    "file": "66-light.png",
+    "bytes": 7410,
+    "sha256": "45480f70203c77780a05d47988c773b49ed750a91171664fd8694a6c5cf12eb9",
+    "svg_sha256": "e4cd3f55c4e2b46420d4ea25f3b4c3de2a06902c320217b29e82bdbc11a6ac15"
+  },
+  {
+    "instrument_id": 66,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ada/62dc12b76dfe2325-dark.svg",
+    "file": "66-dark.png",
+    "bytes": 5399,
+    "sha256": "1391f5e315151c6016d5398fe3b91028d86e0b1728cd2f11fa1f8733cd249514",
+    "svg_sha256": "62dc12b76dfe232555b290c3261e3e87ecb0ee8b3291b96067e4957f19a6b2c0"
+  },
+  {
+    "instrument_id": 67,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/zro/de32f0900fabba8f-light.svg",
+    "file": "67-light.png",
+    "bytes": 2606,
+    "sha256": "8e2a5303ab3a749ba0129e9e081048e18964d8f9d2d9e20564a61cbcbdf71db8",
+    "svg_sha256": "de32f0900fabba8ffb8fe51d6164d10349ba6794f310cbb86d8057b450ae789b"
+  },
+  {
+    "instrument_id": 67,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/zro/56b42658f948f258-dark.svg",
+    "file": "67-dark.png",
+    "bytes": 3674,
+    "sha256": "a92ba4e6c98adabc9c1604e020e0fe776961566c3743eef33a35c9cfbb3c839e",
+    "svg_sha256": "56b42658f948f25895b474e2e760078ec53298abeda05b06896f66ec6ee2fd3d"
+  },
+  {
+    "instrument_id": 68,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/bnb/35320566e79664b7-light.svg",
+    "file": "68-light.png",
+    "bytes": 9344,
+    "sha256": "ce29603bcefa2716e92946d7a2388df5198b3c1c2e3ef964567b258d787bd745",
+    "svg_sha256": "35320566e79664b7b0ff6eac61c8c203b0d3533d451260f52c61ef79c6bfb962"
+  },
+  {
+    "instrument_id": 68,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/bnb/35320566e79664b7-dark.svg",
+    "file": "68-dark.png",
+    "bytes": 9344,
+    "sha256": "ce29603bcefa2716e92946d7a2388df5198b3c1c2e3ef964567b258d787bd745",
+    "svg_sha256": "35320566e79664b7b0ff6eac61c8c203b0d3533d451260f52c61ef79c6bfb962"
+  },
+  {
+    "instrument_id": 69,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pons/7505e4173a264d52-light.svg",
+    "file": "69-light.png",
+    "bytes": 20570,
+    "sha256": "f1faa29d79ed6cf8fbda3596be3f6e9c9053b8e8609cb09b317e204337a5eeb8",
+    "svg_sha256": "7505e4173a264d52c113eac647c4e55253c294976947479f07d89afaaaa92ac1"
+  },
+  {
+    "instrument_id": 69,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pons/7505e4173a264d52-dark.svg",
+    "file": "69-dark.png",
+    "bytes": 20570,
+    "sha256": "f1faa29d79ed6cf8fbda3596be3f6e9c9053b8e8609cb09b317e204337a5eeb8",
+    "svg_sha256": "7505e4173a264d52c113eac647c4e55253c294976947479f07d89afaaaa92ac1"
+  },
+  {
+    "instrument_id": 70,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/cashcat/6943901c039abea8-light.svg",
+    "file": "70-light.png",
+    "bytes": 24068,
+    "sha256": "822eb6317871aa168c2dd9a29a7238ae5603f1229aa150c81c469a988845fbf3",
+    "svg_sha256": "6943901c039abea82f3a4d23fc34b119434a758f4797a3f79d6667f16b01d58c"
+  },
+  {
+    "instrument_id": 70,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/cashcat/6943901c039abea8-dark.svg",
+    "file": "70-dark.png",
+    "bytes": 24068,
+    "sha256": "822eb6317871aa168c2dd9a29a7238ae5603f1229aa150c81c469a988845fbf3",
+    "svg_sha256": "6943901c039abea82f3a4d23fc34b119434a758f4797a3f79d6667f16b01d58c"
+  },
+  {
+    "instrument_id": 71,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/useless/e25cb4ea5ea33904-light.svg",
+    "file": "71-light.png",
+    "bytes": 40798,
+    "sha256": "f8ed8045723a3e0f3ac97b0b088ce63909dd11fd6fc7c3ad8faaaca66165bc34",
+    "svg_sha256": "e25cb4ea5ea33904c10b19483eaf8f402698ae43524a2eca367d7133668e24d3"
+  },
+  {
+    "instrument_id": 71,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/useless/e25cb4ea5ea33904-dark.svg",
+    "file": "71-dark.png",
+    "bytes": 40798,
+    "sha256": "f8ed8045723a3e0f3ac97b0b088ce63909dd11fd6fc7c3ad8faaaca66165bc34",
+    "svg_sha256": "e25cb4ea5ea33904c10b19483eaf8f402698ae43524a2eca367d7133668e24d3"
+  },
+  {
+    "instrument_id": 72,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/kaito/9dcdd5413d1ea8a6-light.svg",
+    "file": "72-light.png",
+    "bytes": 6354,
+    "sha256": "b7088407b856cba6862ca746c3e3dc14254ba99b141fac10fd4b5dad7088bc81",
+    "svg_sha256": "9dcdd5413d1ea8a609304fbf7eabbc06c5b8b0537405331b23e7329f67a3a988"
+  },
+  {
+    "instrument_id": 72,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/kaito/9dcdd5413d1ea8a6-dark.svg",
+    "file": "72-dark.png",
+    "bytes": 6354,
+    "sha256": "b7088407b856cba6862ca746c3e3dc14254ba99b141fac10fd4b5dad7088bc81",
+    "svg_sha256": "9dcdd5413d1ea8a609304fbf7eabbc06c5b8b0537405331b23e7329f67a3a988"
+  },
+  {
+    "instrument_id": 73,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/arb/f5d98d9937326691-light.svg",
+    "file": "73-light.png",
+    "bytes": 10442,
+    "sha256": "903b46bfa48d70b9793b61a5be65342646b892e609a14d725f04f4b03376661d",
+    "svg_sha256": "f5d98d99373266917b3654c8ea94c5ea00fa00fa0e2f85dd6a5c377b1bf03af9"
+  },
+  {
+    "instrument_id": 73,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/arb/f5d98d9937326691-dark.svg",
+    "file": "73-dark.png",
+    "bytes": 10442,
+    "sha256": "903b46bfa48d70b9793b61a5be65342646b892e609a14d725f04f4b03376661d",
+    "svg_sha256": "f5d98d99373266917b3654c8ea94c5ea00fa00fa0e2f85dd6a5c377b1bf03af9"
+  },
+  {
+    "instrument_id": 74,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ldo/65edc8fac67e81dc-light.svg",
+    "file": "74-light.png",
+    "bytes": 12016,
+    "sha256": "dcbd165860f2cbba588b64e04577d53517a8fa60f21a2cd79f62f349ddf55833",
+    "svg_sha256": "65edc8fac67e81dcdc4ac90047cb57afab8d2c69942124323114fdc383e27d00"
+  },
+  {
+    "instrument_id": 74,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ldo/65edc8fac67e81dc-dark.svg",
+    "file": "74-dark.png",
+    "bytes": 12016,
+    "sha256": "dcbd165860f2cbba588b64e04577d53517a8fa60f21a2cd79f62f349ddf55833",
+    "svg_sha256": "65edc8fac67e81dcdc4ac90047cb57afab8d2c69942124323114fdc383e27d00"
+  },
+  {
+    "instrument_id": 75,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/avax/9ce33a6236f26aba-light.svg",
+    "file": "75-light.png",
+    "bytes": 7015,
+    "sha256": "4e6f7f7de2a61c84243f5fbf3e7198aa078a5b596c16da680018af7dfe117972",
+    "svg_sha256": "9ce33a6236f26abaf8b03a5bf68c6f4c9b1d67254f2c817d15dae2aa41df669d"
+  },
+  {
+    "instrument_id": 75,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/avax/9ce33a6236f26aba-dark.svg",
+    "file": "75-dark.png",
+    "bytes": 7015,
+    "sha256": "4e6f7f7de2a61c84243f5fbf3e7198aa078a5b596c16da680018af7dfe117972",
+    "svg_sha256": "9ce33a6236f26abaf8b03a5bf68c6f4c9b1d67254f2c817d15dae2aa41df669d"
+  },
+  {
+    "instrument_id": 76,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ltc/4cd397b3e4876948-light.svg",
+    "file": "76-light.png",
+    "bytes": 6560,
+    "sha256": "475debe5c71eca15fad4eb3be819f49da2e28d8de9d1c53b117638d42142e157",
+    "svg_sha256": "4cd397b3e4876948d3b26fa2520ee9bb01e71cee304222245a6358e2ed77359c"
+  },
+  {
+    "instrument_id": 76,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ltc/4cd397b3e4876948-dark.svg",
+    "file": "76-dark.png",
+    "bytes": 6560,
+    "sha256": "475debe5c71eca15fad4eb3be819f49da2e28d8de9d1c53b117638d42142e157",
+    "svg_sha256": "4cd397b3e4876948d3b26fa2520ee9bb01e71cee304222245a6358e2ed77359c"
+  },
+  {
+    "instrument_id": 77,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/xpl/f30288abfd0da8d2-light.svg",
+    "file": "77-light.png",
+    "bytes": 22154,
+    "sha256": "b6aa9173c680fc6ef9183c0392aaeba7d8aa9fdf4b6cae451e70b8e21c24ae47",
+    "svg_sha256": "f30288abfd0da8d2062958fd9e05b17e5a4b3001b2c386d8b13cf965653ef997"
+  },
+  {
+    "instrument_id": 77,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/xpl/f30288abfd0da8d2-dark.svg",
+    "file": "77-dark.png",
+    "bytes": 22154,
+    "sha256": "b6aa9173c680fc6ef9183c0392aaeba7d8aa9fdf4b6cae451e70b8e21c24ae47",
+    "svg_sha256": "f30288abfd0da8d2062958fd9e05b17e5a4b3001b2c386d8b13cf965653ef997"
+  },
+  {
+    "instrument_id": 78,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/xmr/b0204ebfe75b0234-light.svg",
+    "file": "78-light.png",
+    "bytes": 6300,
+    "sha256": "2ba3f03fb881754fdd6b4aeaca93dac19551d6d9a5769396bffd6ba11dcbc707",
+    "svg_sha256": "b0204ebfe75b02349ba6283fe320599e8d30652eae036e8b201596d04f56bab1"
+  },
+  {
+    "instrument_id": 78,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/xmr/b0204ebfe75b0234-dark.svg",
+    "file": "78-dark.png",
+    "bytes": 6300,
+    "sha256": "2ba3f03fb881754fdd6b4aeaca93dac19551d6d9a5769396bffd6ba11dcbc707",
+    "svg_sha256": "b0204ebfe75b02349ba6283fe320599e8d30652eae036e8b201596d04f56bab1"
+  },
+  {
+    "instrument_id": 79,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/link/0c72616d49dcbe5b-light.svg",
+    "file": "79-light.png",
+    "bytes": 4521,
+    "sha256": "f07fc4a7819e9e512f42381b3ceda2631bfefea7c1dcc3c74f8a4094cd1679e3",
+    "svg_sha256": "0c72616d49dcbe5b91dc4fd3b6be5114acdad2f5100820c68fa30d20cd9e75e5"
+  },
+  {
+    "instrument_id": 79,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/link/0c72616d49dcbe5b-dark.svg",
+    "file": "79-dark.png",
+    "bytes": 4521,
+    "sha256": "f07fc4a7819e9e512f42381b3ceda2631bfefea7c1dcc3c74f8a4094cd1679e3",
+    "svg_sha256": "0c72616d49dcbe5b91dc4fd3b6be5114acdad2f5100820c68fa30d20cd9e75e5"
+  },
+  {
+    "instrument_id": 80,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/virtual/c47437990420f326-light.svg",
+    "file": "80-light.png",
+    "bytes": 8447,
+    "sha256": "2325c252e2a02bf214ee15a4c523082980f8f7d0ff64c37857de3abc7116018d",
+    "svg_sha256": "c47437990420f326b6395677e6cdd48bd7ac15e8eadf260f1b5c10bfb37f47c1"
+  },
+  {
+    "instrument_id": 80,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/virtual/c47437990420f326-dark.svg",
+    "file": "80-dark.png",
+    "bytes": 8447,
+    "sha256": "2325c252e2a02bf214ee15a4c523082980f8f7d0ff64c37857de3abc7116018d",
+    "svg_sha256": "c47437990420f326b6395677e6cdd48bd7ac15e8eadf260f1b5c10bfb37f47c1"
+  },
+  {
+    "instrument_id": 81,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/jup/dd1f6d195f807858-light.svg",
+    "file": "81-light.png",
+    "bytes": 19133,
+    "sha256": "b56339d2753ed92479aa99ba786b9370f8a9f64cff952e6f6696cdff2dc24629",
+    "svg_sha256": "dd1f6d195f807858f34a9040fe9a15794d2fa4367959bef9d734b000e85ecfe6"
+  },
+  {
+    "instrument_id": 81,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/jup/dd1f6d195f807858-dark.svg",
+    "file": "81-dark.png",
+    "bytes": 19133,
+    "sha256": "b56339d2753ed92479aa99ba786b9370f8a9f64cff952e6f6696cdff2dc24629",
+    "svg_sha256": "dd1f6d195f807858f34a9040fe9a15794d2fa4367959bef9d734b000e85ecfe6"
+  },
+  {
+    "instrument_id": 82,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ethfi/cd50de333f01952d-light.svg",
+    "file": "82-light.png",
+    "bytes": 14415,
+    "sha256": "6f25effe9c7c8a7acec08254d4d37c0521a7bafbb572d7df681a3f06d1d4efd5",
+    "svg_sha256": "cd50de333f01952db480f7305b57bb8a9f379dfaaf663fe7feb7a28a2a0964e1"
+  },
+  {
+    "instrument_id": 82,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ethfi/cd50de333f01952d-dark.svg",
+    "file": "82-dark.png",
+    "bytes": 14415,
+    "sha256": "6f25effe9c7c8a7acec08254d4d37c0521a7bafbb572d7df681a3f06d1d4efd5",
+    "svg_sha256": "cd50de333f01952db480f7305b57bb8a9f379dfaaf663fe7feb7a28a2a0964e1"
+  },
+  {
+    "instrument_id": 83,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pendle/38779297950e68e9-light.svg",
+    "file": "83-light.png",
+    "bytes": 5878,
+    "sha256": "db01139f8ecd57cf5eca2a394f6f1b7e3b05851f2ede504b2089cf850fcb7ec8",
+    "svg_sha256": "38779297950e68e9884e4edc836baf438d0d79a13a242fcac29cf126f066f5d0"
+  },
+  {
+    "instrument_id": 83,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/pendle/38779297950e68e9-dark.svg",
+    "file": "83-dark.png",
+    "bytes": 5878,
+    "sha256": "db01139f8ecd57cf5eca2a394f6f1b7e3b05851f2ede504b2089cf850fcb7ec8",
+    "svg_sha256": "38779297950e68e9884e4edc836baf438d0d79a13a242fcac29cf126f066f5d0"
+  },
+  {
+    "instrument_id": 84,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/morpho/33e24309b9a9e408-light.svg",
+    "file": "84-light.png",
+    "bytes": 3420,
+    "sha256": "53258e8d0417cc352512c4e125e30bc279d7763a204b99b707261e65984516c2",
+    "svg_sha256": "33e24309b9a9e4080ed6b19469d4fc40ae422f86cb204c889da7f32caf7dc42e"
+  },
+  {
+    "instrument_id": 84,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/morpho/33e24309b9a9e408-dark.svg",
+    "file": "84-dark.png",
+    "bytes": 3420,
+    "sha256": "53258e8d0417cc352512c4e125e30bc279d7763a204b99b707261e65984516c2",
+    "svg_sha256": "33e24309b9a9e4080ed6b19469d4fc40ae422f86cb204c889da7f32caf7dc42e"
+  },
+  {
+    "instrument_id": 85,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/cbrs/0daef8ccf52106d5-light.svg",
+    "file": "85-light.png",
+    "bytes": 7403,
+    "sha256": "2e9f7e24ed12e92d79a2dcb61ffb6ad474042ba7d2a9f32817da08befb7f2c8a",
+    "svg_sha256": "0daef8ccf52106d5e3e188091849f64de2cfe91a14e438e2022b876ec0dd9b8e"
+  },
+  {
+    "instrument_id": 85,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/cbrs/0daef8ccf52106d5-dark.svg",
+    "file": "85-dark.png",
+    "bytes": 7403,
+    "sha256": "2e9f7e24ed12e92d79a2dcb61ffb6ad474042ba7d2a9f32817da08befb7f2c8a",
+    "svg_sha256": "0daef8ccf52106d5e3e188091849f64de2cfe91a14e438e2022b876ec0dd9b8e"
+  },
+  {
+    "instrument_id": 86,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/mrvl/55c77b48ac2b303e-light.svg",
+    "file": "86-light.png",
+    "bytes": 2142,
+    "sha256": "6ee8813a7e323acf86ad634126efc660d937ffa3d3882b53d5799e10975101c5",
+    "svg_sha256": "55c77b48ac2b303e680d4253116165ba14415ac5a98cf04fbc461dc3bb55c5d6"
+  },
+  {
+    "instrument_id": 86,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/mrvl/0cb48186c84a7e79-dark.svg",
+    "file": "86-dark.png",
+    "bytes": 2360,
+    "sha256": "5ebea1965e916251dd9b13149549a2d0a5fdfacf1f32dcf4eebc3e77ead785a4",
+    "svg_sha256": "0cb48186c84a7e797317680a691b463b18631968f38153507664a5757625234b"
+  },
+  {
+    "instrument_id": 87,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ewy/f4f4588566e95dc6-light.svg",
+    "file": "87-light.png",
+    "bytes": 6991,
+    "sha256": "055140b4471e04671c94d96d1e6b55fad6176cfe3f273acdf4c1313e02f307e6",
+    "svg_sha256": "f4f4588566e95dc656602553026e519e164882c702cfe1f065c54fdc3fd9e087"
+  },
+  {
+    "instrument_id": 87,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ewy/f4f4588566e95dc6-dark.svg",
+    "file": "87-dark.png",
+    "bytes": 6991,
+    "sha256": "055140b4471e04671c94d96d1e6b55fad6176cfe3f273acdf4c1313e02f307e6",
+    "svg_sha256": "f4f4588566e95dc656602553026e519e164882c702cfe1f065c54fdc3fd9e087"
+  },
+  {
+    "instrument_id": 88,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ncld/d96a350b8ae0d666-light.svg",
+    "file": "88-light.png",
+    "bytes": 3735,
+    "sha256": "0b9992f407f0aa705cbf943d9380cb2ea33b6b5ebebf09fc45668e625594c276",
+    "svg_sha256": "d96a350b8ae0d6665a15d8d0728c1786823519ca346bc59ed9744976b0ce07d8"
+  },
+  {
+    "instrument_id": 88,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ncld/d96a350b8ae0d666-dark.svg",
+    "file": "88-dark.png",
+    "bytes": 3735,
+    "sha256": "0b9992f407f0aa705cbf943d9380cb2ea33b6b5ebebf09fc45668e625594c276",
+    "svg_sha256": "d96a350b8ae0d6665a15d8d0728c1786823519ca346bc59ed9744976b0ce07d8"
+  },
+  {
+    "instrument_id": 89,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/soxl/2cfc7cca207c19c3-light.svg",
+    "file": "89-light.png",
+    "bytes": 4025,
+    "sha256": "c72b917f4692871a7a0503146f513feffb51dd4f191fd696257ddf241bdd05d3",
+    "svg_sha256": "2cfc7cca207c19c35ffc581a40f1bce66dd3bb43f3b8cb4dd72a4c2e7de29135"
+  },
+  {
+    "instrument_id": 89,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/soxl/2cfc7cca207c19c3-dark.svg",
+    "file": "89-dark.png",
+    "bytes": 4025,
+    "sha256": "c72b917f4692871a7a0503146f513feffb51dd4f191fd696257ddf241bdd05d3",
+    "svg_sha256": "2cfc7cca207c19c35ffc581a40f1bce66dd3bb43f3b8cb4dd72a4c2e7de29135"
+  },
+  {
+    "instrument_id": 90,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/unitree/2db1f929843e3712-light.svg",
+    "file": "90-light.png",
+    "bytes": 2257,
+    "sha256": "d8c2aa10b3322610da2c16717c0550bc444f578b1e52dc341eb1611137e6ea7d",
+    "svg_sha256": "2db1f929843e37127a87e1fb2336aff00a7fab27b4bfa68d6414ef11bc86fc70"
+  },
+  {
+    "instrument_id": 90,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/unitree/2db1f929843e3712-dark.svg",
+    "file": "90-dark.png",
+    "bytes": 2257,
+    "sha256": "d8c2aa10b3322610da2c16717c0550bc444f578b1e52dc341eb1611137e6ea7d",
+    "svg_sha256": "2db1f929843e37127a87e1fb2336aff00a7fab27b4bfa68d6414ef11bc86fc70"
+  },
+  {
+    "instrument_id": 96,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/prl/0530f914cfd5f24a-light.svg",
+    "file": "96-light.png",
+    "bytes": 3174,
+    "sha256": "f87b9ca52e818b367308286d8a9d3755b8a983714d09c624fa3109aec90bf951",
+    "svg_sha256": "0530f914cfd5f24a8158df0004ddc5e523eaf9275405a44c62506f8441369890"
+  },
+  {
+    "instrument_id": 96,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/prl/0530f914cfd5f24a-dark.svg",
+    "file": "96-dark.png",
+    "bytes": 3174,
+    "sha256": "f87b9ca52e818b367308286d8a9d3755b8a983714d09c624fa3109aec90bf951",
+    "svg_sha256": "0530f914cfd5f24a8158df0004ddc5e523eaf9275405a44c62506f8441369890"
+  },
+  {
+    "instrument_id": 97,
+    "appearance": "light",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ant/7cb1c4227abf4269-light.svg",
+    "file": "97-light.png",
+    "bytes": 3124,
+    "sha256": "83ca1d4f7e3ec82ced426ee8b1e2e586fdfe79b0ba301be6c2c767912c7242b0",
+    "svg_sha256": "7cb1c4227abf4269d17e608ea86919474e07987b4a6e661f66d6499126e1ed5f"
+  },
+  {
+    "instrument_id": 97,
+    "appearance": "dark",
+    "source": "https://assets.perpetuals.polymarket.com/logos/ant/7cb1c4227abf4269-dark.svg",
+    "file": "97-dark.png",
+    "bytes": 3124,
+    "sha256": "83ca1d4f7e3ec82ced426ee8b1e2e586fdfe79b0ba301be6c2c767912c7242b0",
+    "svg_sha256": "7cb1c4227abf4269d17e608ea86919474e07987b4a6e661f66d6499126e1ed5f"
+  }
+]

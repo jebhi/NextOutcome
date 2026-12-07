@@ -1,0 +1,80 @@
+//
+//  LeaderboardView.swift
+//  NextOutcome
+//
+//  Created by Sok Pich on 01/07/2026.
+//
+
+import SwiftUI
+import PortfolioDomain
+import DesignSystem
+
+/// The leaderboard screen: a metric picker and window chips above a ranked list of traders.
+public struct LeaderboardView: View {
+    /// The view model driving the screen.
+    @State private var viewModel: LeaderboardViewModel
+
+    /// Creates the view.
+    /// - Parameter viewModel: The leaderboard view model.
+    public init(viewModel: LeaderboardViewModel) {
+        self._viewModel = State(initialValue: viewModel)
+    }
+
+    public var body: some View {
+        VStack(spacing: 0) {
+            controls
+            content
+        }
+        .background(DSColor.background)
+        .hidesTabBar()
+        .navigationTitle("Leaderboard")
+        .navigationDestination(for: WalletAddress.self) { wallet in
+            PublicProfileView(wallet: wallet, style: .page)
+        }
+        .task { if case .loading = viewModel.state { await viewModel.load() } }
+    }
+
+    /// The metric segmented picker (Volume/Profit) and the time-window chips.
+    private var controls: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                FilterDropdown("Metric", options: LeaderboardMetric.allCases.map { .init(id: $0, title: $0.title) },
+                               selected: Set([viewModel.metric])) { viewModel.metric = $0 }
+                FilterDropdown("Period", options: LeaderboardWindow.allCases.map { .init(id: $0, title: $0.title) },
+                               selected: Set([viewModel.window])) { viewModel.window = $0 }
+            }.padding(.horizontal, DSLayout.margin).padding(.vertical, 8)
+        }
+    }
+
+    /// Switches on the view model's state to show loading/empty/error states or the ranked
+    /// list of `LeaderboardRow`s.
+    @ViewBuilder
+    private var content: some View {
+        switch viewModel.state {
+        case .loading:
+            SkeletonView(.row, count: 8)
+        case .empty:
+            StateView(.empty)
+        case .failed(let message):
+            StateView(.error(message))
+        case .loaded(let entries):
+            ScrollView {
+                LazyVStack(spacing: DSLayout.spacing) {
+                    ForEach(entries) { entry in
+                        if let wallet = WalletAddress(entry.id) {
+                            NavigationLink(value: wallet) {
+                                LeaderboardRow(entry: entry, metric: viewModel.metric)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("leaderboard.profile.\(entry.rank)")
+                        } else {
+                            LeaderboardRow(entry: entry, metric: viewModel.metric)
+                        }
+                    }
+                }
+                .padding(.horizontal, DSLayout.margin)
+                .padding(.top, DSLayout.spacing)
+            }
+        }
+    }
+}
