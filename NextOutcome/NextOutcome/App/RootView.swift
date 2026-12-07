@@ -318,6 +318,10 @@ struct RootView: View {
         .task(id: scenePhase) {
             if scenePhase == .active { await hubTabsViewModel.loadDynamicTabsIfNeeded() }
         }
+        .task(id: scenePhase == .active) {
+            guard scenePhase == .active, presentsLaunch else { return }
+            await eventListViewModel.apply(category: .all)
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             paperAccount.setActive(phase == .active)
             liveActivityCoordinator.handleScenePhase(phase)
