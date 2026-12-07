@@ -33,15 +33,16 @@ public struct ShellChrome<Content: View>: View {
     }
 
     public var body: some View {
+        let brandHeight = CGFloat(RootHeaderLayout.brandHeight)
+        let collapsedHeight = -CGFloat(RootHeaderLayout.translation(progress: collapseProgress))
         AccentGlowBackground {
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
                 .rootContentUnderlap()
-                .padding(.top, -CGFloat(RootHeaderLayout.brandHeight))
-                .environment(\.rootScrollTopClearance, CGFloat(RootHeaderLayout.brandHeight))
+                // Follow only the active collapse travel instead of a static -brandHeight
+                // shift so returning from another tab/page never clips top cards under the rail.
+                .padding(.top, -collapsedHeight)
         }
         .safeAreaInset(edge: .top, spacing: 0) {
-            let brandHeight = CGFloat(RootHeaderLayout.brandHeight)
-            let collapsedHeight = -CGFloat(RootHeaderLayout.translation(progress: collapseProgress))
             VStack(spacing: 0) {
                 RootHeaderBrand()
                     .frame(maxWidth: .infinity)
