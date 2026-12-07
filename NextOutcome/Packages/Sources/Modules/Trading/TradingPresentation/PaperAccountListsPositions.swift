@@ -218,13 +218,24 @@ public struct PaperAccountPositionsList: View {
                 .padding(.horizontal, 8).padding(.vertical, 2)
                 .background(DSColor.surfaceElevated, in: Capsule())
             Spacer(minLength: 4)
+            let hasCustomFilter = sort != .mostRecent || filter != .all
             Button {
                 showsSortFilter = true
             } label: {
                 Image(systemName: "line.3.horizontal.decrease")
                     .font(.subheadline.weight(.medium))
+                    .foregroundStyle(hasCustomFilter ? DSColor.accent : DSColor.textPrimary)
                     .frame(width: 36, height: 36)
                     .background(DSColor.surface, in: Circle())
+                    .overlay { Circle().strokeBorder(hasCustomFilter ? DSColor.accent.opacity(0.45) : DSColor.separator, lineWidth: 0.75) }
+                    .overlay(alignment: .topTrailing) {
+                        if hasCustomFilter {
+                            Circle()
+                                .fill(DSColor.accent)
+                                .frame(width: 7, height: 7)
+                                .offset(x: -1, y: 1)
+                        }
+                    }
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
@@ -470,71 +481,166 @@ private struct PaperAccountPositionRow: View {
 }
 
 private struct PaperAccountPositionsSortFilterSheet: View {
-    private static let headerHeight: CGFloat = 40
-    private static let rowHeight: CGFloat = 56
-    private static let sectionBottom: CGFloat = 8
+    private static let headerBarHeight: CGFloat = 62
+    private static let sectionTitleHeight: CGFloat = 28
+    private static let rowHeight: CGFloat = 52
+    private static let filterCardHeight: CGFloat = 68
 
     @Binding var sort: PaperAccountPositionsSort
     @Binding var filter: PaperAccountPositionsFilter
     let offersEndingSoon: Bool
     let strings: PaperAccountListStrings
-    @ScaledMetric(relativeTo: .subheadline) private var headingSize: CGFloat = 14
+    @Environment(\.dismiss) private var dismiss
+    @ScaledMetric(relativeTo: .subheadline) private var headingSize: CGFloat = 13
     @ScaledMetric(relativeTo: .body) private var rowSize: CGFloat = 15
 
     static func height(offersEndingSoon: Bool) -> CGFloat {
         let sortRows = offersEndingSoon ? PaperAccountPositionsSort.allCases.count : PaperAccountPositionsSort.allCases.count - 1
-        let filterRows = PaperAccountPositionsFilter.allCases.count
-        return 2 * (headerHeight + sectionBottom) + CGFloat(sortRows + filterRows) * rowHeight + 24
+        return headerBarHeight + (2 * sectionTitleHeight) + CGFloat(sortRows) * rowHeight + filterCardHeight + 56
+    }
+
+    private var hasCustomSelection: Bool {
+        sort != .mostRecent || filter != .all
+    }
+
+    private var sortOptions: [PaperAccountPositionsSort] {
+        PaperAccountPositionsSort.allCases.filter { $0 != .endingSoon || offersEndingSoon }
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                section(strings["positions.sort"], options: PaperAccountPositionsSort.allCases.filter {
-                    $0 != .endingSoon || offersEndingSoon
-                }, selection: $sort) { strings["positions.sort.\($0.rawValue)"] }
-                PaperAccountListLine().padding(.horizontal, 20)
-                section(strings["positions.filter"], options: PaperAccountPositionsFilter.allCases,
-                        selection: $filter) { strings["positions.filter.\($0.rawValue)"] }
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Text(strings["positions.sortFilter"])
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(DSColor.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                if hasCustomSelection {
+                    Button {
+                        sort = .mostRecent
+                        filter = .all
+                    } label: {
+                        Text(strings["positions.reset"])
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(DSColor.accent)
+                            .padding(.horizontal, 12)
+                            .frame(height: 32)
+                            .background(DSColor.surface, in: Capsule())
+                            .overlay { Capsule().strokeBorder(DSColor.separator, lineWidth: 0.75) }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("account.positions.sort-filter.reset")
+                }
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(DSColor.textSecondary)
+                        .frame(width: 32, height: 32)
+                        .background(DSColor.surface, in: Circle())
+                        .overlay { Circle().strokeBorder(DSColor.separator, lineWidth: 0.75) }
+                        .frame(width: 44, height: 44)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(strings["positions.done"])
+                .accessibilityIdentifier("account.positions.sort-filter.close")
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 6)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(strings["positions.filter"])
+                            .font(.system(size: headingSize, weight: .semibold))
+                            .foregroundStyle(DSColor.textSecondary)
+                            .padding(.horizontal, 4)
+                            .accessibilityAddTraits(.isHeader)
+                        HStack(spacing: 8) {
+                            ForEach(PaperAccountPositionsFilter.allCases) { option in
+                                let selected = filter == option
+                                Button {
+                                    filter = option
+                                } label: {
+                                    Text(strings["positions.filter.\(option.rawValue)"])
+                                        .font(.system(size: 14, weight: selected ? .semibold : .medium))
+                                        .foregroundStyle(selected ? .white : DSColor.textPrimary)
+                                        .frame(maxWidth: .infinity)
+                                        .frame(minHeight: 40)
+                                        .background(selected ? DSColor.accent : DSColor.surfaceElevated, in: Capsule())
+                                        .contentShape(Capsule())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityAddTraits(selected ? .isSelected : [])
+                            }
+                        }
+                        .padding(8)
+                        .background(DSColor.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .overlay { RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DSColor.separator, lineWidth: 0.75) }
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(strings["positions.sort"])
+                            .font(.system(size: headingSize, weight: .semibold))
+                            .foregroundStyle(DSColor.textSecondary)
+                            .padding(.horizontal, 4)
+                            .accessibilityAddTraits(.isHeader)
+                        VStack(spacing: 0) {
+                            ForEach(Array(sortOptions.enumerated()), id: \.element.id) { index, option in
+                                let selected = sort == option
+                                Button {
+                                    sort = option
+                                } label: {
+                                    HStack(spacing: 12) {
+                                        Image(systemName: sortSymbol(for: option))
+                                            .font(.system(size: 15, weight: .medium))
+                                            .foregroundStyle(selected ? DSColor.accent : DSColor.textSecondary)
+                                            .frame(width: 24)
+                                        Text(strings["positions.sort.\(option.rawValue)"])
+                                            .font(.system(size: rowSize, weight: selected ? .semibold : .regular))
+                                            .foregroundStyle(DSColor.textPrimary)
+                                        Spacer()
+                                        if selected {
+                                            Image(systemName: "checkmark.circle.fill")
+                                                .font(.system(size: 18, weight: .semibold))
+                                                .foregroundStyle(DSColor.accent)
+                                        }
+                                    }
+                                    .padding(.horizontal, 16)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(minHeight: Self.rowHeight)
+                                    .background(selected ? DSColor.accent.opacity(0.08) : Color.clear)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityAddTraits(selected ? .isSelected : [])
+                                if index < sortOptions.count - 1 {
+                                    PaperAccountListLine().padding(.horizontal, 16)
+                                }
+                            }
+                        }
+                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .background(DSColor.surface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                        .overlay { RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(DSColor.separator, lineWidth: 0.75) }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 24)
             }
         }
-        .padding(.top, 8)
         .background(DSColor.background)
     }
 
-    private func section<Option: Identifiable & Equatable>(
-        _ title: String, options: [Option], selection: Binding<Option>, label: @escaping (Option) -> String
-    ) -> some View {
-        VStack(spacing: 0) {
-            Text(title)
-                .font(.system(size: headingSize, weight: .semibold))
-                .foregroundStyle(DSColor.textSecondary)
-                .padding(.horizontal, 20)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(minHeight: Self.headerHeight)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(options) { option in
-                Button {
-                    selection.wrappedValue = option
-                } label: {
-                    HStack {
-                        Text(label(option)).font(.system(size: rowSize))
-                        Spacer()
-                        if selection.wrappedValue == option {
-                            Image(systemName: "checkmark").font(.system(size: 14, weight: .semibold))
-                                .foregroundStyle(DSColor.accent)
-                        }
-                    }
-                    .foregroundStyle(DSColor.textPrimary)
-                    .padding(.horizontal, 20)
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: Self.rowHeight)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selection.wrappedValue == option ? .isSelected : [])
-            }
+    private func sortSymbol(for option: PaperAccountPositionsSort) -> String {
+        switch option {
+        case .endingSoon: return "clock"
+        case .mostRecent: return "arrow.clockwise"
+        case .largestReturn: return "chart.line.uptrend.xyaxis"
+        case .value: return "dollarsign.circle"
         }
-        .padding(.bottom, Self.sectionBottom)
     }
 }
