@@ -79,7 +79,8 @@ final class AppContainer {
             fetch: { [repository = self.repository] in try await repository.fetchTeams(league: $0) },
             catalogue: { [repository = self.repository] in try await repository.fetchSportsCatalogue() }
         )
-        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
+        let support = (try? FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true))
+            ?? FileManager.default.temporaryDirectory
         let accountURL = support.appendingPathComponent("NextOutcomeSimulatedTrading", isDirectory: true).appendingPathComponent("paper-account-v1.json")
         self.paperEngine = PaperTradingEngine(fileURL: accountURL) { [bookRepository = self.orderbookRepository, markets = self.repository, perpetual = self.perpetualMarkets] instrument, action in
             if instrument.kind == .perpetual {

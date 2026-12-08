@@ -43,6 +43,9 @@ struct RootView: View {
         scenePhase == .active && !presentsLaunch && !isGlobePresented
             && !previewPurchasePresented
     }
+    private var isHomeTabUncovered: Bool {
+        isRootUncovered && selectedRootTab == .home
+    }
     private var selectedRootScrollScopeID: String {
         switch selectedRootTab {
         case .home: return "home:\(selectedCategory.id)"
@@ -274,6 +277,7 @@ struct RootView: View {
         .environment(\.eventRecommendationsLoader, fetchEventRecommendationsUseCase)
         .environment(\.perpetualStream, perpetualStream)
         .environment(\.btcLiveFactory, btcLiveFactory)
+        .environment(\.cryptoHubViewModel, cryptoHubViewModel)
         .modifier(PreviewPurchasePresenter(isPresented: $previewPurchasePresented,
                                            fetchEvent: fetchEventUseCase,
                                            submitter: tradeSubmitter, account: paperAccount))
@@ -341,7 +345,8 @@ struct RootView: View {
                     chrome(scopeID: "home:\(selectedCategory.id)", tabs: categoryPages) { homeCategoryPages }
                         .homeNavigationRoot(cryptoHub: cryptoHubViewModel,
                                             politicsHub: politicsHubViewModel,
-                                            esportsHub: esportsHubViewModel, path: $homePath)
+                                            esportsHub: esportsHubViewModel, path: $homePath,
+                                            isTabActive: isHomeTabUncovered)
                 }
             } label: {
                 Image(systemName: "house")
@@ -463,7 +468,7 @@ struct RootView: View {
                 }
             }
             .environment(\.registersHomeNavigation, false)
-            .homeCategoryActivity(isSelected: activeScope == "home:\(page.id)")
+            .homeCategoryActivity(isSelected: activeScope == "home:\(page.id)" && homePath.isEmpty)
             .rootHeaderScrollScope(id: "home:\(page.id)", state: rootHeaderScroll,
                                    isActive: activeScope == "home:\(page.id)")
             .accessibilityHidden(page.id != selectedID)
@@ -483,9 +488,10 @@ struct RootView: View {
 
     private func warmCategories(around id: String, pages: [HubTab]) {
         guard let index = pages.firstIndex(where: { $0.id == id }) else { return }
-        let nearby = pages.enumerated().filter { abs($0.offset - index) <= 1 }.map { $0.element.id }
-        let warmed = warmedCategoryIDs.union(nearby)
-        if warmed != warmedCategoryIDs { warmedCategoryIDs = warmed }
+        let target: Set<String> = (presentsLaunch || LowDataPolicy.disablesAdjacentTabPreload)
+            ? [id]
+            : Set(pages.enumerated().filter { abs($0.offset - index) <= 1 }.map { $0.element.id })
+        if target != warmedCategoryIDs { warmedCategoryIDs = target }
     }
 
     @ViewBuilder private func categoryContent(_ page: HubTab, feedModel: EventListViewModel?) -> some View {
