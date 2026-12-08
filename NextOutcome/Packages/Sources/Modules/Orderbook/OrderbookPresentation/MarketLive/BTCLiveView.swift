@@ -60,9 +60,6 @@ public struct BTCLiveView<Footer: View>: View {
                     // Each section owns its observations so countdown and order-book
                     // changes do not invalidate the chart. See `BTCLiveSections.swift`.
                     BTCSpotRangeChart(model: viewModel)
-                    if viewModel.windowInterval != 300 {
-                        BTCLiveTradesTicker(viewModel: viewModel)
-                    }
                     footer
                 }
                 .padding(.horizontal, DSLayout.margin)

@@ -8,32 +8,35 @@ enum CryptoRealtimeChartProjection {
     static let staleAfter: TimeInterval = 15
 
     static func livePriceDuration(roundDuration: TimeInterval, symbol: String? = nil) -> TimeInterval {
-        if roundDuration == 300, symbol?.uppercased() == "BTC" { return 29.94 }
-        // Nov 28 Live recording: ~970 plot pixels, ~32 pixels/second on the BTC round.
-        return roundDuration == 300 ? 30 : 60
+        if roundDuration <= 300 {
+            if symbol?.uppercased() == "BTC" { return 29.94 }
+            return 30
+        }
+        if roundDuration <= 900 { return 60 }
+        if roundDuration <= 3_600 { return 120 }
+        return 300
     }
 
     static func priceConfiguration(start: Date, end: Date, liveDuration: TimeInterval?, isLive: Bool,
                                    baseline: Double?, baselineLabel: String, symbol: String? = nil) -> RealtimeChartConfiguration {
-        let fiveMinutes = end.timeIntervalSince(start) == 300
         let window: RealtimeChartWindow
         if let liveDuration {
             window = .rolling(duration: liveDuration)
-        } else if fiveMinutes {
+        } else if isLive {
             window = .since(start: start.timeIntervalSince1970)
         } else {
             window = .fixed(start: start.timeIntervalSince1970, end: end.timeIntervalSince1970)
         }
-        // Current feeds omit the per-market axis payload. The BTC rolling view
-        // has a measured profile; other spot views use the generic fallback.
+        // Apply the same live spot-price USD axis, spline smoothing, and edge TARGET
+        // presentation across 5m, 15m, 1h, and longer Up/Down cadences.
         var configuration = RealtimeChartConfiguration(window: window,
-                     axis: fiveMinutes ? .spotPriceUSD : .automatic(.init(paddingFraction: 0.14, minimumRelativeSpan: 0.00004)),
+                     axis: .spotPriceUSD,
                      isLive: isLive, liveEnd: end.timeIntervalSince1970,
-                     lineStyle: fiveMinutes && liveDuration != nil ? .spotPriceSpline : .smooth,
+                     lineStyle: liveDuration != nil ? .spotPriceSpline : .smooth,
                      baseline: baseline, baselineLabel: baselineLabel, showsLegend: false, showsEndpointLabels: false,
                      staleAfter: staleAfter, showsEndpointEffects: true, plotWidthFraction: 0.8,
                      continuousLiveUpdates: true, liveClockResumeDuration: 0.35)
-        configuration.spotTargetAtPlotEdge = fiveMinutes && liveDuration != nil
+        configuration.spotTargetAtPlotEdge = liveDuration != nil
         if configuration.spotTargetAtPlotEdge {
             // One quote of presentation latency lets a frame interpolate between known prices.
             configuration.spotPlaybackDelay = 1

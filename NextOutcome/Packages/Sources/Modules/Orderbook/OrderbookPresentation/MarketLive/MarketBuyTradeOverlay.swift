@@ -1,6 +1,7 @@
 import SwiftUI
 import DesignSystem
 import OrderbookDomain
+import SharedDomain
 
 private struct MarketExecutionsKey: EnvironmentKey {
     static let defaultValue: ObserveMarketExecutions? = nil
@@ -82,7 +83,7 @@ public struct MarketBuyTradeOverlay: View {
                     }
                 }
                 .task(id: running) {
-                    guard running, let fetch, !conditions.isEmpty else { return }
+                    guard running, !LowDataPolicy.disablesTradeOverlayPolling, let fetch, !conditions.isEmpty else { return }
                     while !Task.isCancelled {
                         if buffer.needsSnapshot(for: assets, at: now),
                            let rows = try? await fetch.execute(conditionIDs: conditions, limit: 50) {

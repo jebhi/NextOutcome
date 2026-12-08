@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SharedDomain
 
 /// Rate-limits a socket-fed sequence down to something a screen can actually show.
 ///
@@ -142,8 +143,7 @@ public enum LiveFeedRate {
     /// Prices, candles and book snapshots: 20 Hz. Fast enough that a moving price looks
     /// continuous, slow enough that each roll animation (150ms) can finish a good part of
     /// its transition before the next value retargets it.
-    public static let display: Duration = .milliseconds(50)
-    /// The order book ladder: 10 Hz. It's twenty rows of text rather than a single value,
-    /// and no one reads depth at 20 frames a second.
-    public static let ladder: Duration = .milliseconds(100)
+    public static var display: Duration { LowDataPolicy.displayThrottle }
+    /// The order book ladder: 10 Hz normally, 0.5 Hz in Low Data Mode.
+    public static var ladder: Duration { LowDataPolicy.ladderThrottle }
 }

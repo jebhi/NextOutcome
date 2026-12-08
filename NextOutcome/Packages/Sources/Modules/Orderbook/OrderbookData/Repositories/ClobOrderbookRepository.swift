@@ -8,6 +8,7 @@
 import Foundation
 import Networking
 import OrderbookDomain
+import SharedDomain
 
 /// The live implementation of `OrderbookRepository`, backed by Polymarket's CLOB and data
 /// REST APIs. Each method builds an `Endpoint`, fetches via the shared `APIClient`, and
@@ -56,6 +57,7 @@ public struct ClobOrderbookRepository: OrderbookRepository {
                 await onPartial(coarse)
                 try Task.checkCancellation()
             }
+            if LowDataPolicy.skipsFineMaxHistory { return coarse }
             do {
                 let recent = try await dataPriceHistory(assetID: assetID, interval: .oneMonth, bucketSeconds: 600)
                 try Task.checkCancellation()
@@ -68,13 +70,14 @@ public struct ClobOrderbookRepository: OrderbookRepository {
             }
         }
 
-        let bucketSeconds: Int
+        let baseBucketSeconds: Int
         switch interval {
-        case .oneHour, .sixHour: bucketSeconds = 60
-        case .oneDay: bucketSeconds = 300
-        case .oneWeek: bucketSeconds = 1_800
-        case .oneMonth, .max: bucketSeconds = 600
+        case .oneHour, .sixHour: baseBucketSeconds = 60
+        case .oneDay: baseBucketSeconds = 300
+        case .oneWeek: baseBucketSeconds = 1_800
+        case .oneMonth, .max: baseBucketSeconds = 600
         }
+        let bucketSeconds = baseBucketSeconds * LowDataPolicy.historyBucketMultiplier
         if interval != .oneMonth {
             // CLOB's recent samples include the minutes still absent from v2's
             // aggregated buckets. v2 remains available for assets without CLOB history.
