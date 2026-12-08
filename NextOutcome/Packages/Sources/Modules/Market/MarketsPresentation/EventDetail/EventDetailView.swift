@@ -129,8 +129,8 @@ public struct EventDetailView: View {
               !event.hasTeams,
               event.markets.allSatisfy({ $0.binaryOutcomes != nil })
         else { return false }
-        if case .some(.fiveMinute) = RecurrenceCadence(seriesSlug: event.recurrence) { return false }
-        if event.markets.contains(where: { $0.cryptoMarketConfig?.duration == 300 }) { return false }
+        if RecurrenceCadence(seriesSlug: event.recurrence) != nil { return false }
+        if event.markets.contains(where: { $0.cryptoMarketConfig != nil }) { return false }
         return true
     }
 
@@ -163,6 +163,10 @@ public struct EventDetailView: View {
     }
 
     private var selectedMarket: Market? { event.markets.first { $0.id == selectedMarketID } ?? chartMarkets.first ?? topMarket }
+    private var explicitFocusMarket: Market? {
+        guard let selectedMarketID else { return nil }
+        return event.markets.first { $0.id == selectedMarketID }
+    }
     private var rulesContext: MarketContext {
         if EventSportsIdentity.isMatch(event), let selectedMarket { return MarketContext(market: selectedMarket) }
         return MarketContext(event: event)
@@ -180,7 +184,7 @@ public struct EventDetailView: View {
 
     private var currentMatch: MatchState? {
         guard var match = liveMatch.map({ SportsMatchSnapshot.merge($0, previous: initialMatch) }) ?? initialMatch else { return nil }
-        match.league = match.league ?? EventSportsIdentity.kind(for: event).rawValue
+        match.league = match.league ?? event.initialResult?.teams.compactMap(\.league).first
         let teams = SportsMatchParticipants.identifiedTeams(for: event)
         match.homeTeam = match.homeTeam ?? teams.first { $0.ordering == "home" }?.name
         match.awayTeam = match.awayTeam ?? teams.first { $0.ordering == "away" }?.name
@@ -454,7 +458,7 @@ public struct EventDetailView: View {
                     if pageTabs.count <= 2, let coordinator = liveActivityCoordinator {
                         let isTracking = coordinator.isTracking(event: event)
                         Button {
-                            coordinator.toggle(event: event, focusMarket: selectedMarket)
+                            coordinator.toggle(event: event, focusMarket: explicitFocusMarket)
                         } label: {
                             Image(systemName: "dot.radiowaves.left.and.right")
                                 .font(.system(size: 16, weight: .semibold))
@@ -509,7 +513,7 @@ public struct EventDetailView: View {
                     isTracking ? "Stop Live Activity" : "Track in Dynamic Island",
                     systemImage: isTracking ? "antenna.radiowaves.left.and.right.slash" : "dot.radiowaves.left.and.right"
                 ) {
-                    coordinator.toggle(event: event, focusMarket: selectedMarket)
+                    coordinator.toggle(event: event, focusMarket: explicitFocusMarket)
                 }
             }
             Button("Rules", systemImage: "doc.text") { showsRulesSheet = true }

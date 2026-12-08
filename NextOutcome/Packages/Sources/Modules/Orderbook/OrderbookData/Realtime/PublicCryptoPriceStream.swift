@@ -1,4 +1,5 @@
 import Foundation
+import SharedDomain
 #if canImport(FoundationNetworking)
 import FoundationNetworking
 #endif
@@ -182,20 +183,42 @@ public struct PublicCryptoSpotPriceObserver: CryptoSpotPriceObserving {
         let end = min(now, eventEnd)
         guard end > eventStart else { return SeedResult(points: [], rawTail: []) }
         let lookback = TimeInterval(twapLookbackSeconds ?? 0)
-        // Bound to 300s (+ lookback) of 1s klines so entering a 5m round doesn't pull unnecessary history.
-        let fetchStart = max(eventStart.addingTimeInterval(-lookback), end.addingTimeInterval(-(300 + lookback)))
+        let roundDuration = eventEnd.timeIntervalSince(eventStart)
+        let max1sSpan: TimeInterval = LowDataPolicy.isLowData
+            ? (120 + lookback)
+            : (roundDuration <= 900 ? (900 + lookback) : (300 + lookback))
+        let fetchStart = max(eventStart.addingTimeInterval(-lookback), end.addingTimeInterval(-max1sSpan))
         let startMs = Int64((fetchStart.timeIntervalSince1970 * 1000).rounded(.down))
         let endMs = Int64((end.timeIntervalSince1970 * 1000).rounded(.up))
         let pair = symbol.hasSuffix("USDT") ? symbol.uppercased() : "\(symbol.uppercased())USDT"
-        let estimatedCount = min(450, max(10, Int((end.timeIntervalSince(fetchStart)).rounded(.up)) + 5))
+        let estimatedCount = min(1000, max(10, Int((end.timeIntervalSince(fetchStart)).rounded(.up)) + 5))
         guard let url = URL(
             string: "https://data-api.binance.vision/api/v3/klines?symbol=\(pair)&interval=1s&startTime=\(startMs)&endTime=\(endMs)&limit=\(estimatedCount)"
         ) else { return SeedResult(points: [], rawTail: []) }
+
+        let coarseURL: URL?
+        if roundDuration > 900 && fetchStart > eventStart {
+            let coarseInterval = roundDuration <= 3_600 ? "1m" : "5m"
+            let coarseStartMs = Int64((eventStart.timeIntervalSince1970 * 1000).rounded(.down))
+            coarseURL = URL(
+                string: "https://data-api.binance.vision/api/v3/klines?symbol=\(pair)&interval=\(coarseInterval)&startTime=\(coarseStartMs)&endTime=\(startMs)&limit=500"
+            )
+        } else {
+            coarseURL = nil
+        }
 
         let session = sharedSession
 
         async let klineData: Data? = {
             var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
+            req.httpShouldHandleCookies = false
+            guard let (data, resp) = try? await session.data(for: req),
+                  let http = resp as? HTTPURLResponse, http.statusCode == 200 else { return nil }
+            return data
+        }()
+        async let coarseKlineData: Data? = {
+            guard let coarseURL else { return nil }
+            var req = URLRequest(url: coarseURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
             req.httpShouldHandleCookies = false
             guard let (data, resp) = try? await session.data(for: req),
                   let http = resp as? HTTPURLResponse, http.statusCode == 200 else { return nil }
@@ -218,7 +241,12 @@ public struct PublicCryptoSpotPriceObserver: CryptoSpotPriceObserving {
         }()
 
         guard let rawKlines = await klineData else { return SeedResult(points: [], rawTail: []) }
-        var rawPoints = parseBinance1sKlines(data: rawKlines)
+        let finePoints = parseBinance1sKlines(data: rawKlines)
+        let coarsePoints = (await coarseKlineData).map(parseBinance1sKlines(data:)) ?? []
+        var mergedByDate: [Date: CryptoSpotPricePoint] = [:]
+        for pt in coarsePoints { mergedByDate[pt.date] = pt }
+        for pt in finePoints { mergedByDate[pt.date] = pt }
+        var rawPoints = mergedByDate.values.sorted { $0.date < $1.date }
         guard !rawPoints.isEmpty else { return SeedResult(points: [], rawTail: []) }
 
         // Calibrate USDT seed to Coinbase USD so transitioning into live Coinbase ticks is seamless.
@@ -312,8 +340,8 @@ public struct PublicCryptoSpotPriceObserver: CryptoSpotPriceObserving {
             } else if nowSec < startSec {
                 fromSec = nowSec - 10
             } else {
-                // Seed up to the full current round (capped at 600s for long cadences).
-                fromSec = max(startSec, nowSec - 600)
+                // Seed up to the full current round for 5m/15m (capped at 900s for 1h+ cadences).
+                fromSec = max(startSec, nowSec - max(600, min(900, endSec - startSec)))
             }
             let queryEnd: Int64? = isClosed ? endSec : nil
 
@@ -368,7 +396,9 @@ public struct PublicCryptoSpotPriceObserver: CryptoSpotPriceObserving {
                 }
             }
 
-            let delay: Duration = consecutiveFailures > 0 ? .seconds(min(3, consecutiveFailures)) : .milliseconds(500)
+            let delay: Duration = consecutiveFailures > 0
+                ? .seconds(min(5, consecutiveFailures + (LowDataPolicy.isLowData ? 2 : 0)))
+                : LowDataPolicy.cryptoUSPollInterval
             do {
                 try await clock.sleep(until: cycleStart.advanced(by: delay))
             } catch {
