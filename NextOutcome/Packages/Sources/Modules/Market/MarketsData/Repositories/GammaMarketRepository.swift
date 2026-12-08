@@ -110,7 +110,7 @@ public struct GammaMarketRepository: MarketRepository {
     /// Active markets ranked by real trailing-24-hour volume for Breaking's hot carousel.
     public func hotMovers(tagID: String?) async throws -> [Mover] {
         var query = ["closed": "false", "active": "true", "order": "volume24hr",
-                     "ascending": "false", "limit": "25"]
+                     "ascending": "false", "limit": String(LowDataPolicy.hotMoversLimit)]
         if let tagID { query["tag_id"] = tagID }
         let rows: [MoverDTO] = try await client.fetch(Endpoint(host: .gamma, path: "/markets", query: query))
         return rows.map(MarketMapper.mover(from:)).filter {

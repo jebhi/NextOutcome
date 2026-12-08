@@ -569,3 +569,5 @@
 "Track in Dynamic Island" = "Track in Dynamic Island";
 "Stop Live Activity" = "Stop Live Activity";
 "Auto-track trades in Dynamic Island" = "Auto-track trades in Dynamic Island";
+"Low Data Mode" = "Low Data Mode";
+"Reduces live price and probability update frequency, background refreshes, tab preloading, and image resolution to save data." = "Reduces live price and probability update frequency, background refreshes, tab preloading, and image resolution to save data.";
