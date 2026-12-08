@@ -228,32 +228,53 @@ public final class LiveActivityCoordinator {
 
     // MARK: - Lock Screen / Background Execution Support
 
-    public func registerBackgroundRefresh() {
+    private static weak var sharedBackgroundHandler: LiveActivityCoordinator?
+    private static var hasRegisteredLaunchHandler = false
+
+    /// Must be invoked before application finishes launching (e.g. from `NextOutcomeApp.init()`).
+    public static func registerBackgroundRefreshAtLaunch() {
         #if canImport(BackgroundTasks) && os(iOS)
-        guard !hasRegisteredBackgroundTask else { return }
-        hasRegisteredBackgroundTask = true
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.backgroundRefreshTaskID, using: nil) { [weak self] task in
+        guard !hasRegisteredLaunchHandler else { return }
+        hasRegisteredLaunchHandler = true
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.backgroundRefreshTaskID, using: nil) { task in
             guard let refreshTask = task as? BGAppRefreshTask else {
                 task.setTaskCompleted(success: false)
                 return
             }
-            Task { @MainActor [weak self] in
-                guard let self else {
+            Task { @MainActor in
+                guard let coordinator = Self.sharedBackgroundHandler else {
                     refreshTask.setTaskCompleted(success: false)
                     return
                 }
-                let worker = Task { @MainActor in
-                    await self.performBackgroundRefresh()
-                    refreshTask.setTaskCompleted(success: true)
-                }
-                refreshTask.expirationHandler = {
-                    worker.cancel()
-                    refreshTask.setTaskCompleted(success: false)
-                }
+                coordinator.handleBackgroundRefreshTask(refreshTask)
             }
         }
         #endif
     }
+
+    public func registerBackgroundRefresh() {
+        Self.sharedBackgroundHandler = self
+        hasRegisteredBackgroundTask = true
+    }
+
+    #if canImport(BackgroundTasks) && os(iOS)
+    private func handleBackgroundRefreshTask(_ refreshTask: BGAppRefreshTask) {
+        var finished = false
+        let completeOnce: @MainActor (Bool) -> Void = { success in
+            guard !finished else { return }
+            finished = true
+            refreshTask.setTaskCompleted(success: success)
+        }
+        let worker = Task { @MainActor in
+            let ok = await self.performBackgroundRefresh()
+            completeOnce(ok)
+        }
+        refreshTask.expirationHandler = {
+            worker.cancel()
+            Task { @MainActor in completeOnce(false) }
+        }
+    }
+    #endif
 
     public func handleScenePhase(_ phase: ScenePhase) {
         switch phase {
@@ -280,8 +301,8 @@ public final class LiveActivityCoordinator {
         #if canImport(UIKit) && os(iOS)
         guard backgroundTaskID == .invalid else { return }
         backgroundTaskID = UIApplication.shared.beginBackgroundTask(withName: "LiveActivityBackgroundRefresh") { [weak self] in
-            Task { @MainActor in
-                self?.controller.flushAllImmediately()
+            // iOS requires endBackgroundTask to be called synchronously on the main thread before returning.
+            MainActor.assumeIsolated {
                 self?.endBackgroundAssertion()
             }
         }
@@ -301,19 +322,25 @@ public final class LiveActivityCoordinator {
         #if canImport(BackgroundTasks) && os(iOS)
         guard controller.hasActiveActivities else { return }
         let request = BGAppRefreshTaskRequest(identifier: Self.backgroundRefreshTaskID)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 60)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: LowDataPolicy.backgroundRefreshInterval)
         try? BGTaskScheduler.shared.submit(request)
         #endif
     }
 
-    private func performBackgroundRefresh() async {
-        guard controller.hasActiveActivities else { return }
+    private func performBackgroundRefresh() async -> Bool {
+        guard controller.hasActiveActivities else { return true }
         scheduleBackgroundRefresh()
         for wake in wakeHandlers.values { wake() }
         // Give active drivers a brief window to fetch fresh REST/WS prices and push them to ActivityKit.
-        try? await Task.sleep(for: .seconds(4))
+        do {
+            try await Task.sleep(for: .seconds(4))
+        } catch {
+            return false
+        }
+        guard !Task.isCancelled else { return false }
         for refresh in refreshHandlers.values { refresh() }
         controller.flushAllImmediately()
+        return true
     }
 
     // MARK: - Paper Account Integration & Restore
@@ -352,7 +379,7 @@ public final class LiveActivityCoordinator {
         let candidateBuys = newFills.filter {
             $0.action == .buy && !$0.settlement && $0.instrument.kind == .prediction
         }
-        guard let latestBuy = candidateBuys.last,
+        guard let latestBuy = candidateBuys.first,
               let slug = latestBuy.instrument.eventSlug?.nonEmpty else { return }
         Task {
             guard let event = try? await fetchEvent.execute(slug: slug) else { return }
@@ -399,11 +426,19 @@ public final class LiveActivityCoordinator {
                     "Live Activities are not supported on this device.",
                     "当前设备不支持实时活动。"
                 )
-            case .rejected:
+            case .rejected(let detail):
+                #if DEBUG
+                alertMessage = language.text(
+                    "Couldn't start Live Activity: \(detail)",
+                    "无法开启实时活动：\(detail)"
+                )
+                #else
+                _ = detail
                 alertMessage = language.text(
                     "Couldn't start Live Activity. You may have reached the system limit for active Live Activities.",
                     "无法开启实时活动，可能已达到系统同时显示的实时活动数量上限。"
                 )
+                #endif
             }
         } else {
             alertMessage = language.text(
@@ -773,18 +808,12 @@ public final class LiveActivityCoordinator {
             let identified = SportsMatchParticipants.identifiedTeams(for: event)
             if let home = identified.first(where: { $0.ordering == "home" }),
                let away = identified.first(where: { $0.ordering == "away" }) {
-                var directoryTeams: [GameTeam] = []
-                if home.colorHex == nil || away.colorHex == nil
-                    || home.abbreviation == nil || away.abbreviation == nil
-                    || home.logoURL == nil || away.logoURL == nil {
-                    directoryTeams = await fetchDirectoryTeamsQuickly(for: event)
-                }
                 await startSports(
                     trackingID: id,
                     event: event,
                     home: home,
                     away: away,
-                    directoryTeams: directoryTeams,
+                    directoryTeams: [],
                     isEsports: isEsports,
                     userInitiated: userInitiated
                 )
@@ -839,31 +868,27 @@ public final class LiveActivityCoordinator {
 
         let homeAbbr = Self.teamAbbreviation(primary: home.abbreviation ?? homeMeta?.abbreviation, fallbackName: home.name)
         let awayAbbr = Self.teamAbbreviation(primary: away.abbreviation ?? awayMeta?.abbreviation, fallbackName: away.name)
-        let homeLogoURL = home.logoURL ?? homeMeta?.logoURL
-        let awayLogoURL = away.logoURL ?? awayMeta?.logoURL
-        async let fetchedHomeLogo = Self.fetchCompressedTeamLogo(url: homeLogoURL)
-        async let fetchedAwayLogo = Self.fetchCompressedTeamLogo(url: awayLogoURL)
-        let (homeLogoData, awayLogoData) = await (fetchedHomeLogo, fetchedAwayLogo)
-        guard generation == switchGeneration, !controller.isTracking(trackingID) else { return }
 
+        // Omit inline logo bytes so Activity.request starts immediately in foreground
+        // and the combined attributes + state payload stays well below ActivityKit's 4 KB cap.
         let homeTeam = SportsAttributes.Team(
             abbreviation: homeAbbr,
-            name: home.name,
+            name: String(home.name.prefix(40)),
             colorHex: home.colorHex ?? homeMeta?.colorHex,
-            logoData: homeLogoData
+            logoData: nil
         )
         let awayTeam = SportsAttributes.Team(
             abbreviation: awayAbbr,
-            name: away.name,
+            name: String(away.name.prefix(40)),
             colorHex: away.colorHex ?? awayMeta?.colorHex,
-            logoData: awayLogoData
+            logoData: nil
         )
         let homeOnLeft = Self.isHomeListedFirst(in: event.title, home: home, away: away)
         let sportKind = EventSportsIdentity.kind(for: event)
         let leagueLabel = Self.leagueDisplayLabel(event: event, home: home, away: away, kind: sportKind, isEsports: isEsports)
         let moneyline = SportsMoneylineMapping(event: event, home: home, away: away)
 
-        var sportsAttrs = SportsAttributes(
+        let sportsAttrs = SportsAttributes(
             home: homeTeam,
             away: awayTeam,
             homeOnLeft: homeOnLeft,
@@ -876,30 +901,10 @@ public final class LiveActivityCoordinator {
             trackingID: trackingID,
             eventID: event.id,
             eventSlug: event.slug,
-            title: event.title,
+            title: String(event.title.prefix(80)),
             language: language,
             sports: sportsAttrs
         )
-        // Guard ActivityKit's 4 KB payload budget; drop inline logos if oversized.
-        if let encoded = try? JSONEncoder().encode(attributes), encoded.count > 3200 {
-            sportsAttrs = SportsAttributes(
-                home: .init(abbreviation: homeTeam.abbreviation, name: homeTeam.name, colorHex: homeTeam.colorHex),
-                away: .init(abbreviation: awayTeam.abbreviation, name: awayTeam.name, colorHex: awayTeam.colorHex),
-                homeOnLeft: homeOnLeft,
-                league: leagueLabel,
-                hasDraw: moneyline.drawOutcomeID != nil,
-                isEsports: isEsports
-            )
-            attributes = MarketActivityAttributes(
-                kind: .sports,
-                trackingID: trackingID,
-                eventID: event.id,
-                eventSlug: event.slug,
-                title: event.title,
-                language: language,
-                sports: sportsAttrs
-            )
-        }
 
         let seedMatch = SportsMatchSnapshot.initial(event.initialResult, gameID: event.gameID ?? event.id)
         let baseline = moneyline.chances(quotes: [:])
@@ -914,6 +919,21 @@ public final class LiveActivityCoordinator {
             sportKind: sportKind,
             language: language
         )
+        // Guard ActivityKit's combined 4 KB budget (attributes + initialState).
+        let encoder = JSONEncoder()
+        let attrsBytes = (try? encoder.encode(attributes))?.count ?? 0
+        let stateBytes = (try? encoder.encode(initialState))?.count ?? 0
+        if attrsBytes + stateBytes > 3600 {
+            attributes = MarketActivityAttributes(
+                kind: .sports,
+                trackingID: trackingID,
+                eventID: event.id,
+                eventSlug: event.slug,
+                title: "\(homeAbbr) vs \(awayAbbr)",
+                language: language,
+                sports: sportsAttrs
+            )
+        }
         do {
             try controller.start(attributes: attributes, state: initialState)
             runSportsDriver(
@@ -1242,13 +1262,11 @@ public final class LiveActivityCoordinator {
             var baselines = initialBaselines
             var history = initialHistory
             var lastSampleAt: Date? = history.isEmpty ? nil : Date()
-            var titleScrollEnd = false
+            let titleScrollEnd = false
             var streamTasks: [String: Task<Void, Never>] = [:]
-            var marqueeTask: Task<Void, Never>?
 
             var publish: (() -> Void)?
             defer {
-                marqueeTask?.cancel()
                 streamTasks.values.forEach { $0.cancel() }
                 publish = nil
                 self.refreshHandlers.removeValue(forKey: trackingID)
@@ -1307,20 +1325,8 @@ public final class LiveActivityCoordinator {
             }
 
             publish?()
-            // Alternate left/right alignment every 4s for long event titles so they pan smoothly
-            // back and forth in the Live Activity without overflowing vertically.
-            if currentEvent.title.trimmingCharacters(in: .whitespacesAndNewlines).count > 16 {
-                marqueeTask = Task { @MainActor [weak self] in
-                    while !Task.isCancelled {
-                        try? await Task.sleep(for: .seconds(4))
-                        guard let self, !Task.isCancelled, self.controller.isTracking(trackingID) else { return }
-                        titleScrollEnd.toggle()
-                        publish?()
-                    }
-                }
-            }
             while !Task.isCancelled && self.controller.isTracking(trackingID) {
-                try? await Task.sleep(for: .seconds(30))
+                try? await Task.sleep(for: LowDataPolicy.eventActivityPoll)
                 guard !Task.isCancelled && self.controller.isTracking(trackingID) else { return }
                 if canRefetchEvent, let refreshed = try? await self.fetchEvent.execute(slug: currentEvent.slug) {
                     currentEvent = refreshed
@@ -1381,32 +1387,62 @@ public final class LiveActivityCoordinator {
                 winnerLabel = confirmed.title
             }
         } else {
-            let candidates = repricedEvent.markets.filter { !$0.outcomes.isEmpty && ($0.isActive || $0.isResolved) }
-            let pool = candidates.isEmpty ? repricedEvent.markets : candidates
-            let resolvedFocusMarketID = primaryHeld?.instrument.marketID ?? focusMarketID
+            let openCandidates = repricedEvent.isResolved
+                ? []
+                : repricedEvent.markets.filter { !$0.outcomes.isEmpty && $0.isOpenForTrading }
+            let activeCandidates = repricedEvent.markets.filter { !$0.outcomes.isEmpty && ($0.isActive || $0.isResolved) }
+            let pool = !openCandidates.isEmpty
+                ? openCandidates
+                : (!activeCandidates.isEmpty ? activeCandidates : repricedEvent.markets)
+            let heldMarketID = primaryHeld?.instrument.marketID
+            let resolvedFocusMarketID = heldMarketID ?? focusMarketID
 
             let scored: [(market: Market, outcome: Outcome, chance: Double?)] = pool.compactMap { market in
                 guard let outcome = market.yesOutcome ?? market.primaryOutcome else { return nil }
                 return (market, outcome, Self.validProbability(outcome.price))
             }
-            let sorted = scored.sorted { ($0.chance ?? -1) > ($1.chance ?? -1) }
+            let sorted = scored.sorted { lhs, rhs in
+                let lc = lhs.chance ?? -1
+                let rc = rhs.chance ?? -1
+                if lc != rc { return lc > rc }
+                if lhs.market.volume != rhs.market.volume { return lhs.market.volume > rhs.market.volume }
+                return lhs.market.id < rhs.market.id
+            }
+            // Watch top candidates so surging lower-ranked outcomes can overtake Top 4 in real time.
+            for item in sorted.prefix(LowDataPolicy.eventActivityWatchedAssetsLimit) {
+                watchedAssets.insert(item.outcome.id)
+            }
             var selected = Array(sorted.prefix(EventActivityState.maxOutcomes))
-            if let resolvedFocusMarketID,
-               !selected.contains(where: { $0.market.id == resolvedFocusMarketID }),
-               let focusEntry = sorted.first(where: { $0.market.id == resolvedFocusMarketID }) {
+            if let heldMarketID,
+               !selected.contains(where: { $0.market.id == heldMarketID }),
+               let heldEntry = sorted.first(where: { $0.market.id == heldMarketID }) {
                 if selected.count >= EventActivityState.maxOutcomes {
-                    selected[EventActivityState.maxOutcomes - 1] = focusEntry
+                    selected[EventActivityState.maxOutcomes - 1] = heldEntry
                 } else {
-                    selected.append(focusEntry)
+                    selected.append(heldEntry)
+                }
+                selected.sort { lhs, rhs in
+                    let lc = lhs.chance ?? -1
+                    let rc = rhs.chance ?? -1
+                    if lc != rc { return lc > rc }
+                    if lhs.market.volume != rhs.market.volume { return lhs.market.volume > rhs.market.volume }
+                    return lhs.market.id < rhs.market.id
                 }
             }
-            let effectiveFocusID = resolvedFocusMarketID ?? selected.first?.market.id
+            let effectiveFocusID: String?
+            if let resolvedFocusMarketID, selected.contains(where: { $0.market.id == resolvedFocusMarketID }) {
+                effectiveFocusID = resolvedFocusMarketID
+            } else {
+                effectiveFocusID = selected.first?.market.id
+            }
             for item in selected {
                 watchedAssets.insert(item.outcome.id)
                 if let chance = item.chance, baselines[item.market.id] == nil {
                     baselines[item.market.id] = chance
                 }
-                let label = item.market.groupItemTitle?.nonEmpty ?? item.market.question
+                let rawLabel = (item.market.groupItemTitle?.nonEmpty ?? item.market.question)
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                let label = String(rawLabel.prefix(48))
                 lines.append(
                     EventOutcomeLine(
                         id: item.market.id,
@@ -1473,7 +1509,7 @@ public final class LiveActivityCoordinator {
                 outcomes: lines,
                 endDate: endDate,
                 winnerLabel: winnerLabel,
-                history: history,
+                history: [],
                 titleScrollEnd: titleScrollEnd
             ),
             position: positionSummary
