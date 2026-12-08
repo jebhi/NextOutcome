@@ -33,8 +33,14 @@ public enum RecurrenceCadence: String, CaseIterable, Sendable {
     /// - Parameter seriesSlug: An `Event.recurrence` value.
     public init?(seriesSlug: String?) {
         guard let seriesSlug else { return nil }
-        guard let match = Self.allCases.first(where: { seriesSlug.hasSuffix($0.rawValue) }) else { return nil }
-        self = match
+        let lower = seriesSlug.lowercased()
+        if let match = Self.allCases.first(where: { lower.hasSuffix($0.rawValue) }) {
+            self = match
+            return
+        }
+        if lower.hasSuffix("-1h") { self = .hourly; return }
+        if lower.hasSuffix("-1d") { self = .daily; return }
+        return nil
     }
 
     /// The window length in seconds.

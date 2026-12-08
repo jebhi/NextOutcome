@@ -189,23 +189,105 @@ public struct ActivitySegmentBar: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            let total = segments.reduce(0) { $0 + $1.value }
-            let usable = max(0, proxy.size.width - gap * CGFloat(max(0, segments.count - 1)))
-            HStack(spacing: gap) {
-                if total > 0 {
+        let total = segments.reduce(0) { $0 + $1.value }
+        Group {
+            if total > 0 {
+                ProportionalSegmentLayout(
+                    fractions: segments.map { $0.value / total },
+                    gap: gap
+                ) {
                     ForEach(segments.indices, id: \.self) { index in
-                        Capsule()
-                            .fill(segments[index].color)
-                            .frame(width: usable * CGFloat(segments[index].value / total))
+                        Capsule().fill(segments[index].color)
                     }
-                } else {
-                    Capsule().fill(ActivityPalette.raised)
+                }
+            } else {
+                Capsule().fill(ActivityPalette.raised)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: height)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct ProportionalSegmentLayout: Layout {
+    let fractions: [Double]
+    let gap: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 120
+        let height = proposal.height ?? 6
+        return CGSize(width: max(0, width), height: max(0, height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard !subviews.isEmpty else { return }
+        let totalGap = gap * CGFloat(max(0, subviews.count - 1))
+        let usable = max(0, bounds.width - totalGap)
+        var x = bounds.minX
+        for (index, subview) in subviews.enumerated() {
+            let fraction = index < fractions.count ? max(0, min(1, fractions[index])) : 0
+            let segWidth = usable * CGFloat(fraction)
+            subview.place(
+                at: CGPoint(x: x, y: bounds.minY),
+                anchor: .topLeading,
+                proposal: ProposedViewSize(width: segWidth, height: bounds.height)
+            )
+            x += segWidth + gap
+        }
+    }
+}
+
+/// Full-row proportional background fill (`0...1`) built with a custom `Layout`
+/// (zero `GeometryReader`) for deterministic first-frame WidgetKit archiving.
+public struct ActivityProportionalFill: View {
+    private let fraction: Double
+    private let fillColor: Color
+    private let trackColor: Color
+    private let cornerRadius: CGFloat
+
+    public init(
+        fraction: Double,
+        fillColor: Color,
+        trackColor: Color = Color.white.opacity(0.045),
+        cornerRadius: CGFloat = 7
+    ) {
+        self.fraction = fraction.isFinite ? max(0, min(1, fraction)) : 0
+        self.fillColor = fillColor
+        self.trackColor = trackColor
+        self.cornerRadius = cornerRadius
+    }
+
+    public var body: some View {
+        ZStack(alignment: .leading) {
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(trackColor)
+            if fraction > 0.005 {
+                ProportionalFillLayout(fraction: fraction) {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(fillColor)
                 }
             }
         }
-        .frame(height: height)
         .accessibilityHidden(true)
+    }
+}
+
+private struct ProportionalFillLayout: Layout {
+    let fraction: Double
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        CGSize(width: max(0, proposal.width ?? 0), height: max(0, proposal.height ?? 0))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let subview = subviews.first else { return }
+        let width = max(bounds.height * 0.45, bounds.width * CGFloat(fraction))
+        subview.place(
+            at: CGPoint(x: bounds.minX, y: bounds.minY),
+            anchor: .topLeading,
+            proposal: ProposedViewSize(width: min(bounds.width, width), height: bounds.height)
+        )
     }
 }
 

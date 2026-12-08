@@ -149,8 +149,7 @@ public struct SportsLeagueDetailView: View {
                                 HomeCard(event: event, kindOverride: .game, onTeamTap: { target in
                                     if let hostedNavigation { hostedNavigation(target) }
                                     else { selectedTeam = target }
-                                },
-                                         leagueSlug: viewModel.league.title.lowercased())
+                                })
                                 .onAppear {
                                     guard event.id == lastEventID else { return }
                                     Task { await viewModel.loadMore() }
@@ -177,8 +176,7 @@ public struct SportsLeagueDetailView: View {
                                 onTeamTap: { target in
                                     if let hostedNavigation { hostedNavigation(target) }
                                     else { selectedTeam = target }
-                                },
-                                leagueSlug: viewModel.league.title.lowercased()
+                                }
                             )
                         }
                     }

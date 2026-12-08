@@ -11,8 +11,9 @@ struct LivePricesModifier: ViewModifier {
     @Environment(\.probabilityStream) private var stream
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isHomeFeedActive) private var isHomeFeedActive
+    @Environment(\.isLowDataMode) private var isLowDataMode
     private var assets: [String] {
-        guard isHomeFeedActive, scenePhase == .active else { return [] }
+        guard isHomeFeedActive, scenePhase == .active, !isLowDataMode else { return [] }
         return Array(Set(markets.filter { $0.isActive && !$0.isResolved }
             .flatMap(\.outcomes).map(\.id).filter { !$0.isEmpty })).sorted()
     }
