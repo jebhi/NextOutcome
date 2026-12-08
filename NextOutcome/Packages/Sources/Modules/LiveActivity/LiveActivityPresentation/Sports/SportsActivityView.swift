@@ -164,6 +164,7 @@ struct SportsActivityView: View {
             ActivityDivider()
             bottomRowView(model, font: ActivityType.caption)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .environment(\.locale, model.language.locale)
     }
 
@@ -187,6 +188,7 @@ struct SportsActivityView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .environment(\.locale, model.language.locale)
     }
 
@@ -530,6 +532,7 @@ struct SportsActivityView: View {
                 ActivityDivider()
                 fallbackBottomRow(language: language, font: ActivityType.caption)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         case .lockScreen:
             VStack(alignment: .leading, spacing: 10) {
                 ActivityHeaderRow {
@@ -544,6 +547,7 @@ struct SportsActivityView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

@@ -2,8 +2,8 @@ import Foundation
 import SwiftUI
 import LiveActivityDomain
 
-/// Flighty-inspired Live Activity & Dynamic Island presentation for standard prediction
-/// events, supporting both binary (Yes/No) markets and multi-outcome leaderboards.
+/// Native iOS 26 Live Activity & Dynamic Island presentation for standard prediction
+/// events, supporting both binary (Yes/No) markets and descending multi-outcome leaderboards.
 struct EventActivityView: View {
     let region: ActivityRegion
     let context: ActivityRenderContext
@@ -16,14 +16,31 @@ struct EventActivityView: View {
     private var state: MarketActivityState { context.state }
     private var eventState: EventActivityState? { state.event }
     private var language: ActivityLanguage { context.language }
-    private var focus: EventOutcomeLine? { eventState?.focus }
 
-    private var isMultiOutcome: Bool {
-        attributes.event?.isMultiOutcome ?? ((eventState?.outcomes.count ?? 0) > 1)
+    private var sortedOutcomes: [EventOutcomeLine] {
+        EventActivityState.sortedDescending(eventState?.outcomes ?? [])
     }
 
-    private var validHistory: [Double] {
-        (eventState?.history ?? []).filter(\.isFinite)
+    private var focus: EventOutcomeLine? {
+        sortedOutcomes.first(where: \.isFocus) ?? sortedOutcomes.first
+    }
+
+    private var isMultiOutcome: Bool {
+        attributes.event?.isMultiOutcome ?? (sortedOutcomes.count > 1)
+    }
+
+    /// On live Lock Screen cards, move the position pill into the header trailing slot so
+    /// 4 outcome rows fit comfortably within Apple HIG's 160pt height ceiling.
+    private var showsInlineHeaderPosition: Bool {
+        state.phase == .live && !context.isStale && state.position != nil
+    }
+
+    private var showsExpandedBottomStatusRow: Bool {
+        context.isStale || state.phase != .live || state.position != nil
+    }
+
+    private var showsLockScreenBottomStatusRow: Bool {
+        context.isStale || state.phase != .live
     }
 
     var body: some View {
@@ -112,32 +129,24 @@ struct EventActivityView: View {
             .minimumScaleFactor(0.85)
     }
 
-    private var showsBottomStatusRow: Bool {
-        context.isStale || state.phase != .live || state.position != nil
-    }
-
     private var expandedBottomView: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            EventScrollingTitle(
-                text: eventTitleText,
-                font: .system(size: 13.5, weight: .bold),
-                scrollToEnd: eventState?.titleScrollEnd ?? false,
-                lineHeight: 18
-            )
+        VStack(alignment: .leading, spacing: 7) {
+            Text(verbatim: eventTitleText)
+                .font(.system(size: 14.5, weight: .semibold))
+                .foregroundStyle(ActivityPalette.textPrimary)
+                .lineLimit(1)
+                .truncationMode(.tail)
 
             if isMultiOutcome {
                 multiOutcomeListView(
-                    outcomes: Array((eventState?.outcomes ?? []).prefix(2)),
-                    usesRankBar: false,
-                    barWidth: 44,
-                    rowSpacing: 4,
+                    outcomes: Array(sortedOutcomes.prefix(3)),
                     compact: true
                 )
             } else {
                 expandedBinaryBodyView
             }
 
-            if showsBottomStatusRow {
+            if showsExpandedBottomStatusRow {
                 ActivityDivider()
                 bottomStatusRow(statusFont: ActivityType.caption)
             }
@@ -146,14 +155,14 @@ struct EventActivityView: View {
     }
 
     private var expandedBinaryBodyView: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .lastTextBaseline, spacing: 8) {
                 Text(verbatim: binaryFocusLabel)
-                    .font(.system(size: 15, weight: .heavy))
+                    .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(ActivityPalette.textSecondary)
                     .lineLimit(1)
                 Text(verbatim: ActivityFormat.percent(focus?.chance))
-                    .font(.system(size: 24, weight: .bold).monospacedDigit())
+                    .font(.system(size: 25, weight: .bold).monospacedDigit())
                     .activityValue(isStale: context.isStale, color: ActivityPalette.textPrimary)
                     .contentTransition(.numericText())
                     .fixedSize(horizontal: true, vertical: false)
@@ -181,32 +190,32 @@ struct EventActivityView: View {
             HStack(alignment: .center, spacing: 6) {
                 expandedLeadingView
                 Spacer(minLength: 6)
-                Text(verbatim: headerContextText)
-                    .font(ActivityType.header)
-                    .foregroundStyle(ActivityPalette.textSecondary)
-                    .lineLimit(1)
+                if showsInlineHeaderPosition, let position = state.position {
+                    compactHeaderPositionPill(for: position)
+                } else {
+                    Text(verbatim: headerContextText)
+                        .font(ActivityType.header)
+                        .foregroundStyle(ActivityPalette.textSecondary)
+                        .lineLimit(1)
+                }
             }
 
-            EventScrollingTitle(
-                text: eventTitleText,
-                font: .system(size: 15, weight: .bold),
-                scrollToEnd: eventState?.titleScrollEnd ?? false,
-                lineHeight: 20
-            )
+            Text(verbatim: eventTitleText)
+                .font(.system(size: 15.5, weight: .semibold))
+                .foregroundStyle(ActivityPalette.textPrimary)
+                .lineLimit(1)
+                .truncationMode(.tail)
 
             if isMultiOutcome {
                 multiOutcomeListView(
-                    outcomes: Array((eventState?.outcomes ?? []).prefix(EventActivityState.maxOutcomes)),
-                    usesRankBar: true,
-                    barWidth: 56,
-                    rowSpacing: 6,
+                    outcomes: Array(sortedOutcomes.prefix(EventActivityState.maxOutcomes)),
                     compact: false
                 )
             } else {
                 lockScreenBinaryBodyView
             }
 
-            if showsBottomStatusRow {
+            if showsLockScreenBottomStatusRow {
                 ActivityDivider()
                 bottomStatusRow(statusFont: ActivityType.status)
             }
@@ -220,7 +229,7 @@ struct EventActivityView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .lastTextBaseline, spacing: 8) {
                 Text(verbatim: binaryFocusLabel)
-                    .font(ActivityType.code)
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(ActivityPalette.textSecondary)
                     .lineLimit(1)
                 Text(verbatim: ActivityFormat.percent(focus?.chance))
@@ -259,80 +268,100 @@ struct EventActivityView: View {
         return ActivitySegmentBar(segments, height: height)
     }
 
-    // MARK: - Multi-Outcome Rows
+    // MARK: - Multi-Outcome Leaderboard Rows
 
     @ViewBuilder
     private func multiOutcomeListView(
         outcomes: [EventOutcomeLine],
-        usesRankBar: Bool,
-        barWidth: CGFloat,
-        rowSpacing: CGFloat,
         compact: Bool
     ) -> some View {
         if outcomes.isEmpty {
             HStack(spacing: 8) {
-                outcomeSeriesIndicator(color: ActivityPalette.textSecondary, usesRankBar: usesRankBar)
                 Text(verbatim: language.text("No outcomes available", "暂无选项报价"))
-                    .font(.system(size: compact ? 13 : 14, weight: .semibold))
+                    .font(.system(size: compact ? 13 : 14, weight: .medium))
                     .foregroundStyle(ActivityPalette.textSecondary)
                     .lineLimit(1)
                 Spacer(minLength: 6)
                 Text(verbatim: ActivityFormat.percent(nil))
-                    .font(.system(size: compact ? 14 : 15, weight: .heavy).monospacedDigit())
+                    .font(.system(size: compact ? 14 : 15, weight: .semibold).monospacedDigit())
                     .activityValue(isStale: context.isStale)
             }
         } else {
-            let hasExplicitFocus = outcomes.contains(where: \.isFocus)
-            VStack(alignment: .leading, spacing: rowSpacing) {
-                ForEach(Array(outcomes.enumerated()), id: \.offset) { index, outcome in
-                    let color = Self.seriesColor(at: index)
-                    let isHighlighted = hasExplicitFocus ? outcome.isFocus : true
-                    HStack(alignment: .center, spacing: 7) {
-                        outcomeSeriesIndicator(
-                            color: context.isStale ? ActivityPalette.textSecondary : color,
-                            usesRankBar: usesRankBar
-                        )
-
-                        Text(verbatim: nonEmpty(outcome.label) ?? "—")
-                            .font(.system(size: compact ? 13 : 14, weight: outcome.isFocus ? .bold : .semibold))
-                            .foregroundStyle(
-                                isHighlighted ? ActivityPalette.textPrimary : ActivityPalette.textSecondary
-                            )
-                            .lineLimit(1)
-
-                        Spacer(minLength: 6)
-
-                        EventProportionBar(
-                            probability: outcome.chance,
-                            color: color,
-                            isStale: context.isStale
-                        )
-                        .frame(width: barWidth, height: 5)
-
-                        Text(verbatim: ActivityFormat.percent(outcome.chance))
-                            .font(.system(size: compact ? 14 : 15, weight: .heavy).monospacedDigit())
-                            .activityValue(isStale: context.isStale)
-                            .contentTransition(.numericText())
-                            .frame(minWidth: 36, alignment: .trailing)
-                    }
+            VStack(alignment: .leading, spacing: compact ? 4.5 : 5) {
+                ForEach(Array(outcomes.enumerated()), id: \.element.id) { index, outcome in
+                    outcomeLeaderboardRow(
+                        outcome: outcome,
+                        rank: index + 1,
+                        isLeader: index == 0,
+                        compact: compact
+                    )
                 }
             }
         }
     }
 
-    @ViewBuilder
-    private func outcomeSeriesIndicator(color: Color, usesRankBar: Bool) -> some View {
-        if usesRankBar {
-            Capsule()
-                .fill(color)
-                .frame(width: 3, height: 15)
-                .accessibilityHidden(true)
-        } else {
-            Circle()
-                .fill(color)
-                .frame(width: 6, height: 6)
-                .accessibilityHidden(true)
+    private func outcomeLeaderboardRow(
+        outcome: EventOutcomeLine,
+        rank: Int,
+        isLeader: Bool,
+        compact: Bool
+    ) -> some View {
+        let isEmphasized = isLeader || outcome.isFocus
+        let fillFraction = outcome.chance.flatMap { $0.isFinite ? max(0, min(1, $0)) : nil } ?? 0
+        let fillTint: Color = {
+            if context.isStale {
+                return ActivityPalette.textSecondary.opacity(isEmphasized ? 0.16 : 0.08)
+            }
+            return isEmphasized
+                ? ActivityPalette.accent.opacity(0.22)
+                : Color.white.opacity(0.085)
+        }()
+        let rankColor: Color = {
+            if context.isStale { return ActivityPalette.textSecondary.opacity(0.7) }
+            return isEmphasized ? ActivityPalette.accent : ActivityPalette.textSecondary.opacity(0.75)
+        }()
+
+        return HStack(alignment: .center, spacing: 6) {
+            Text(verbatim: "\(rank)")
+                .font(.system(size: compact ? 11 : 11.5, weight: isEmphasized ? .bold : .semibold).monospacedDigit())
+                .foregroundStyle(rankColor)
+                .frame(width: 12, alignment: .center)
+
+            Text(verbatim: nonEmpty(outcome.label) ?? "—")
+                .font(.system(
+                    size: compact ? (isLeader ? 13.5 : 13) : (isLeader ? 14.5 : 14),
+                    weight: isEmphasized ? .semibold : .medium
+                ))
+                .foregroundStyle(
+                    isEmphasized ? ActivityPalette.textPrimary : ActivityPalette.textPrimary.opacity(0.88)
+                )
+                .lineLimit(1)
+                .truncationMode(.tail)
+
+            Spacer(minLength: 6)
+
+            Text(verbatim: ActivityFormat.percent(outcome.chance))
+                .font(.system(
+                    size: compact ? (isLeader ? 14.5 : 13.5) : (isLeader ? 15.5 : 14.5),
+                    weight: isEmphasized ? .bold : .semibold
+                ).monospacedDigit())
+                .activityValue(
+                    isStale: context.isStale,
+                    color: isEmphasized ? ActivityPalette.textPrimary : ActivityPalette.textPrimary.opacity(0.92)
+                )
+                .contentTransition(.numericText())
+                .fixedSize(horizontal: true, vertical: false)
         }
+        .padding(.horizontal, compact ? 7 : 8)
+        .padding(.vertical, compact ? 3.5 : 4)
+        .background(
+            ActivityProportionalFill(
+                fraction: fillFraction,
+                fillColor: fillTint,
+                trackColor: Color.white.opacity(0.04),
+                cornerRadius: 7
+            )
+        )
     }
 
     // MARK: - Bottom Status & Position Row
@@ -410,16 +439,22 @@ struct EventActivityView: View {
         }
     }
 
-    // MARK: - Formatting & Palette Helpers
-
-    private static func seriesColor(at index: Int) -> Color {
-        switch index {
-        case 0: ActivityPalette.accent
-        case 1: ActivityPalette.priceLine
-        case 2: ActivityPalette.positive
-        default: ActivityPalette.textSecondary
+    private func compactHeaderPositionPill(for position: ActivityPosition) -> some View {
+        HStack(spacing: 4) {
+            Text(verbatim: formattedPositionSide(position.sideLabel))
+                .foregroundStyle(ActivityPalette.textPrimary)
+            Text(verbatim: ActivityFormat.signedUSD(position.profitUSD))
+                .activityValue(isStale: context.isStale, color: profitColor(for: position.profitUSD))
+                .contentTransition(.numericText())
         }
+        .font(.system(size: 11.5, weight: .semibold).monospacedDigit())
+        .lineLimit(1)
+        .padding(.horizontal, 7)
+        .padding(.vertical, 2)
+        .background(Capsule().fill(ActivityPalette.raised))
     }
+
+    // MARK: - Formatting & Palette Helpers
 
     private var eventTitleText: String {
         nonEmpty(attributes.title) ?? language.text("Prediction Market", "预测市场")
@@ -536,19 +571,6 @@ struct EventActivityView: View {
         return profitUSD > 0 ? ActivityPalette.positive : ActivityPalette.negative
     }
 
-    private func trackingDeltaLabel(for change: (text: String, trend: ActivityFormat.Trend)) -> String {
-        switch change.trend {
-        case .up:
-            let unit = change.text == "1" ? "pt" : "pts"
-            return language.text("+\(change.text) \(unit)", "+\(change.text)%")
-        case .down:
-            let unit = change.text == "1" ? "pt" : "pts"
-            return language.text("-\(change.text) \(unit)", "-\(change.text)%")
-        case .flat:
-            return language.text("unchanged", "持平")
-        }
-    }
-
     private func truncatedPrefix(_ text: String, maxCharacters: Int) -> String {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard trimmed.count > maxCharacters + 1 else { return trimmed }
@@ -561,71 +583,5 @@ struct EventActivityView: View {
             return nil
         }
         return trimmed
-    }
-}
-
-/// Single-line title that stays stationary when it fits, and glides left ↔ right between
-/// updates when the event title is wider than the Live Activity container.
-private struct EventScrollingTitle: View {
-    let text: String
-    let font: Font
-    let scrollToEnd: Bool
-    let lineHeight: CGFloat
-
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            Text(verbatim: text)
-                .font(font)
-                .foregroundStyle(ActivityPalette.textPrimary)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-
-            Color.clear
-                .frame(maxWidth: .infinity, minHeight: lineHeight, maxHeight: lineHeight)
-                .overlay(alignment: scrollToEnd ? .trailing : .leading) {
-                    Text(verbatim: text)
-                        .font(font)
-                        .foregroundStyle(ActivityPalette.textPrimary)
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                }
-                .clipped()
-                .mask {
-                    LinearGradient(
-                        stops: [
-                            .init(color: scrollToEnd ? .clear : .black, location: 0),
-                            .init(color: .black, location: 0.08),
-                            .init(color: .black, location: 0.92),
-                            .init(color: scrollToEnd ? .black : .clear, location: 1)
-                        ],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                }
-        }
-        .frame(maxWidth: .infinity, minHeight: lineHeight, maxHeight: lineHeight, alignment: .leading)
-    }
-}
-
-/// Subtle horizontal proportion bar for multi-outcome rows (`0...1` probability fill).
-private struct EventProportionBar: View {
-    let probability: Double?
-    let color: Color
-    let isStale: Bool
-
-    var body: some View {
-        GeometryReader { proxy in
-            let clamped = probability.flatMap { $0.isFinite ? max(0, min(1, $0)) : nil } ?? 0
-            ZStack(alignment: .leading) {
-                Capsule()
-                    .fill(ActivityPalette.raised)
-                if clamped > 0 {
-                    Capsule()
-                        .fill(isStale ? ActivityPalette.textSecondary : color)
-                        .frame(width: max(proxy.size.height, proxy.size.width * CGFloat(clamped)))
-                }
-            }
-        }
-        .accessibilityHidden(true)
     }
 }

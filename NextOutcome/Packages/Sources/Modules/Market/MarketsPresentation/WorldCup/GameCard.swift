@@ -31,6 +31,7 @@ struct GameCard: View {
     @Environment(\.sportsStreamer) private var sportsStreamer
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isHomeFeedActive) private var isHomeFeedActive
+    @Environment(\.isLowDataMode) private var isLowDataMode
     @Environment(\.previewPurchase) private var purchase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private var event: Event { sourceEvent.repriced(liveQuotes).withGameResult(result) }
@@ -43,7 +44,7 @@ struct GameCard: View {
         return SportsMatchSnapshot.result(eventID: sourceEvent.id, seed: seed, live: liveMatch)
     }
     private var scoreGameID: String? {
-        guard scenePhase == .active, isHomeFeedActive, !sourceEvent.isEnded, seed?.ended != true else { return nil }
+        guard !isLowDataMode, scenePhase == .active, isHomeFeedActive, !sourceEvent.isEnded, seed?.ended != true else { return nil }
         // SportsSocket broadcasts every live game globally; only attach for matches already
         // in play or kicking off within 15 minutes instead of scheduled future fixtures.
         let isLiveOrImminent = seed?.live == true
@@ -445,8 +446,31 @@ struct GameCard: View {
 
     private func team(named label: String) -> GameTeam? {
         if let supplied = SportsTeamMatcher.match(label: label, teams: result?.teams ?? []) {
-            let reference = SportsTeamMatcher.match(label: supplied.abbreviation ?? supplied.name, id: supplied.id, league: leagueSlug ?? supplied.league, teams: directoryTeams)
-            if supplied.colorHex == nil { return reference ?? supplied }
+            let effectiveLeague = supplied.league ?? leagueSlug
+            let reference = SportsTeamMatcher.match(
+                label: supplied.abbreviation ?? supplied.name,
+                id: supplied.id,
+                league: effectiveLeague,
+                teams: directoryTeams
+            ) ?? SportsTeamMatcher.match(
+                label: supplied.name,
+                league: effectiveLeague,
+                teams: directoryTeams
+            )
+            guard let reference else { return supplied }
+            if supplied.logoURL == nil || supplied.colorHex == nil || supplied.abbreviation == nil {
+                return GameTeam(
+                    name: supplied.name.isEmpty ? reference.name : supplied.name,
+                    abbreviation: supplied.abbreviation ?? reference.abbreviation,
+                    logoURL: supplied.logoURL ?? reference.logoURL,
+                    colorHex: supplied.colorHex ?? reference.colorHex,
+                    ordering: supplied.ordering,
+                    record: supplied.record ?? reference.record,
+                    id: supplied.id ?? reference.id,
+                    league: supplied.league ?? reference.league,
+                    alias: supplied.alias ?? reference.alias
+                )
+            }
             return supplied
         }
         return SportsTeamMatcher.match(label: label, league: leagueSlug, teams: directoryTeams)
