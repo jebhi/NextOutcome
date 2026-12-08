@@ -7,6 +7,7 @@
 
 import SwiftUI
 import MarketsDomain
+import DesignSystem
 
 /// Registers the app's single answer to "which screen does tapping an event push?".
 ///
@@ -25,15 +26,32 @@ private struct EventDetailDestination: ViewModifier {
     /// catalogue pass the default, which just leaves the caption empty.
     let league: (Event) -> EsportsLeague?
     @Environment(\.esportsMatchDetailFactory) private var esportsMatchDetailFactory
+    @Environment(\.cryptoHubViewModel) private var cryptoHubViewModel
+    @Environment(\.isHomeFeedActive) private var isHomeFeedActive
+    @Environment(\.tradeSubmitter) private var tradeSubmitter
+    @State private var tradeContext: TradeSheetContext?
+    @State private var tradePresented = false
 
     func body(content: Content) -> some View {
-        content.homeNavigationDestination(for: Event.self) { event in
-            if EsportsCatalog.isEsportsMatch(event), EventSportsIdentity.isMatch(event), let esportsMatchDetailFactory {
-                EsportsMatchDetailView(viewModel: esportsMatchDetailFactory(event, league(event)))
-            } else {
-                EventDetailView(event: event)
+        content
+            .homeNavigationDestination(for: Event.self) { event in
+                if let upDown = CryptoUpDownNavigationTarget(event: event), let cryptoHubViewModel {
+                    LiveWindowDestination(target: upDown, hubViewModel: cryptoHubViewModel, tradeContext: $tradeContext)
+                        .environment(\.isHomeFeedActive, isHomeFeedActive && tradeContext == nil && !tradePresented)
+                } else if EsportsCatalog.isEsportsMatch(event), EventSportsIdentity.isMatch(event), let esportsMatchDetailFactory {
+                    EsportsMatchDetailView(viewModel: esportsMatchDetailFactory(event, league(event)))
+                } else {
+                    EventDetailView(event: event)
+                }
             }
-        }
+            .onChange(of: tradeContext?.id) { _, id in
+                if id != nil { tradePresented = true }
+            }
+            .tradeSheet(item: $tradeContext, onDismiss: { tradePresented = false }) { context in
+                TradeSheet(viewModel: TradeSheetViewModel(market: context.market, side: context.side,
+                                                          submitter: tradeSubmitter,
+                                                          initialDollars: context.initialDollars))
+            }
     }
 }
 

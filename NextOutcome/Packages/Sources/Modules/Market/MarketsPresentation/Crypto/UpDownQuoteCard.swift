@@ -18,13 +18,13 @@ struct UpDownQuoteCard: View {
                     CardIcon(url: event.imageURL, size: 24).padding(.trailing, 6)
                     if let date = market?.eventStartTime, date > now {
                         Text("Starts in").foregroundStyle(DSColor.textSecondary)
-                        Text(timerInterval: now...date, countsDown: true, showsHours: false)
+                        Text(timerInterval: now...date, countsDown: true, showsHours: date.timeIntervalSince(now) >= 3600)
                             .monospacedDigit().fixedSize().foregroundStyle(DSColor.textSecondary)
                         Text("·").foregroundStyle(DSColor.textSecondary)
                     } else if let date = event.endDate ?? market?.endDate, date > now {
                         Circle().fill(DSColor.negative).frame(width: 5, height: 5)
                             .padding(2).background(DSColor.negative.opacity(0.16), in: Circle())
-                        Text(timerInterval: now...date, countsDown: true, showsHours: false)
+                        Text(timerInterval: now...date, countsDown: true, showsHours: date.timeIntervalSince(now) >= 3600)
                             .monospacedDigit().fixedSize().foregroundStyle(DSColor.negative)
                         Text("·").foregroundStyle(DSColor.textSecondary)
                     }

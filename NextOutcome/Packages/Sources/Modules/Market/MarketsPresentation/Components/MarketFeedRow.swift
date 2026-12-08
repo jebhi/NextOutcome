@@ -144,7 +144,8 @@ struct EventMarketFeedRow: View {
         return rows.compactMap { seen.insert($0.market.id).inserted ? $0.market : nil }
     }
 
-    private var marketPreview: AnyView {
+    @ViewBuilder
+    private var marketPreview: some View {
         let allRows = QuotePreviewSelection.rows(in: event)
         let rows = Array(allRows.prefix(3))
         let markets = liveMarkets(for: rows)
@@ -152,10 +153,9 @@ struct EventMarketFeedRow: View {
         let remaining = max(0, allRows.count - rows.count)
 
         if rows.isEmpty {
-            return AnyView(MarketFeedRow { header(date: date) } trailing: { EmptyView() })
-        }
-
-        return AnyView(VStack(alignment: .leading, spacing: 0) {
+            MarketFeedRow { header(date: date) } trailing: { EmptyView() }
+        } else {
+        VStack(alignment: .leading, spacing: 0) {
             header(date: date)
             ForEach(rows) { original in
                 let market = original.market.repriced(prices)
@@ -212,7 +212,8 @@ struct EventMarketFeedRow: View {
                 .padding(.horizontal, -(DSLayout.margin + 4))
                 .allowsHitTesting(false).accessibilityHidden(true)
         }
-        .livePrices(markets: markets, prices: $prices))
+        .livePrices(markets: markets, prices: $prices)
+        }
     }
 
     private func header(date: Date?) -> some View {
@@ -240,10 +241,17 @@ struct EventMarketFeedRow: View {
 
         return MarketFeedRow {
             HStack(spacing: 9) {
-                HostedNavigationLink(value: cryptoTarget) { icon }
-                    .accessibilityHidden(true)
-                HostedNavigationLink(value: cryptoTarget) { title }
-                    .accessibilityIdentifier("home.liveWindow.\(event.id)")
+                if let cryptoTarget {
+                    HostedNavigationLink(value: cryptoTarget) { icon }
+                        .accessibilityHidden(true)
+                    HostedNavigationLink(value: cryptoTarget) { title }
+                        .accessibilityIdentifier("home.liveWindow.\(event.id)")
+                } else {
+                    HostedNavigationLink(value: event) { icon }
+                        .accessibilityHidden(true)
+                    HostedNavigationLink(value: event) { title }
+                        .accessibilityIdentifier("home.liveWindow.\(event.id)")
+                }
             }
             .buttonStyle(.plain)
         } trailing: {

@@ -26,6 +26,17 @@ private struct CryptoUpDownDestination: ViewModifier {
     }
 }
 
+private struct CryptoHubViewModelKey: EnvironmentKey {
+    static let defaultValue: CryptoHubViewModel? = nil
+}
+
+public extension EnvironmentValues {
+    var cryptoHubViewModel: CryptoHubViewModel? {
+        get { self[CryptoHubViewModelKey.self] }
+        set { self[CryptoHubViewModelKey.self] = newValue }
+    }
+}
+
 public extension View {
     func cryptoUpDownDestination(hubViewModel: CryptoHubViewModel) -> some View {
         modifier(CryptoUpDownDestination(hubViewModel: hubViewModel))
