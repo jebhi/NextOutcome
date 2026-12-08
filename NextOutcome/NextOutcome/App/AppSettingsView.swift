@@ -1,5 +1,6 @@
 import SwiftUI
 import DesignSystem
+import SharedDomain
 import TradingPresentation
 import PortfolioPresentation
 import MarketsPresentation
@@ -34,6 +35,7 @@ struct AppSettingsView: View {
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
     @AppStorage(AppHaptics.preferenceKey) private var hapticsEnabled = true
     @AppStorage(LiveActivityCoordinator.autoTrackTradesKey) private var autoTrackLiveActivities = true
+    @AppStorage(LowDataMode.preferenceKey) private var lowDataMode = false
     @State private var confirmsReset = false
 
     var body: some View {
@@ -55,6 +57,12 @@ struct AppSettingsView: View {
             .accessibilityIdentifier("settings.appearance")
             Toggle("Haptic feedback", isOn: $hapticsEnabled)
             Toggle("Auto-track trades in Dynamic Island", isOn: $autoTrackLiveActivities)
+            Section {
+                Toggle("Low Data Mode", isOn: $lowDataMode)
+                    .accessibilityIdentifier("settings.lowDataMode")
+            } footer: {
+                Text("Reduces live price and probability update frequency, background refreshes, tab preloading, and image resolution to save data.")
+            }
             // Moved from the former Account toolbar menu; the Portfolio header keeps only profile and settings.
             Section("Simulated account") {
                 NavigationLink { LeaderboardView(viewModel: leaderboardViewModel) } label: { Label("Leaderboard", systemImage: "trophy") }
