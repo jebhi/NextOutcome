@@ -2,6 +2,9 @@ import Foundation
 import CryptoKit
 import ImageIO
 import SwiftUI
+#if canImport(os)
+import os
+#endif
 #if canImport(UniformTypeIdentifiers)
 import UniformTypeIdentifiers
 #endif
@@ -22,8 +25,31 @@ private struct ThumbnailRequest: Hashable {
 
 /// Persistent disk-backed cache under `Library/Caches/NextOutcomeImageCache` so remote
 /// artwork survives app restarts and memory pressure without re-downloading over proxy.
+private struct LowDataModeKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+public extension EnvironmentValues {
+    var isLowDataMode: Bool {
+        get { self[LowDataModeKey.self] }
+        set { self[LowDataModeKey.self] = newValue }
+    }
+}
+
 public actor RemoteImageDiskCache {
     public static let shared = RemoteImageDiskCache()
+    #if canImport(os)
+    private static let lowDataProviderLock = OSAllocatedUnfairLock<@Sendable () -> Bool>(initialState: { false })
+    public static func setLowDataModeProvider(_ provider: @escaping @Sendable () -> Bool) {
+        lowDataProviderLock.withLock { $0 = provider }
+    }
+    private static var isLowDataModeEnabled: Bool {
+        lowDataProviderLock.withLock { $0() }
+    }
+    #else
+    public static func setLowDataModeProvider(_ provider: @escaping @Sendable () -> Bool) { _ = provider }
+    private static var isLowDataModeEnabled: Bool { false }
+    #endif
 
     private let directory: URL
     private let maxDiskBytes: Int = 150 * 1024 * 1024
@@ -57,6 +83,15 @@ public actor RemoteImageDiskCache {
             if let data = try? Data(contentsOf: path), !data.isEmpty {
                 try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: path.path)
                 return data
+            }
+        }
+        if Self.isLowDataModeEnabled {
+            for size in ThumbnailRequest.sizes.reversed() where size < request.pixels {
+                let path = fileURL(for: "thumb:\(size):\(request.url.absoluteString)")
+                if let data = try? Data(contentsOf: path), !data.isEmpty {
+                    try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: path.path)
+                    return data
+                }
             }
         }
         return nil
@@ -250,7 +285,9 @@ private actor RemoteThumbnails {
             ]
             guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
             DecodedThumbnails.shared.insert(image, for: request)
-            await RemoteImageDiskCache.shared.writeThumbnail(image, for: request)
+            Task.detached(priority: .utility) {
+                await RemoteImageDiskCache.shared.writeThumbnail(image, for: request)
+            }
             return image
         }
         decodes[request] = task
@@ -266,6 +303,7 @@ public struct CachedRemoteImage<Content: View, Placeholder: View>: View {
     private let content: (Image) -> Content
     private let placeholder: () -> Placeholder
     @Environment(\.displayScale) private var scale
+    @Environment(\.isLowDataMode) private var isLowDataMode
     @State private var loaded: (request: ThumbnailRequest, image: CGImage)?
 
     public init(url: URL?, maxPointSize: CGFloat, @ViewBuilder content: @escaping (Image) -> Content,
@@ -277,7 +315,8 @@ public struct CachedRemoteImage<Content: View, Placeholder: View>: View {
     }
 
     public var body: some View {
-        let request = url.map { ThumbnailRequest(url: $0, pixels: maxPointSize * scale) }
+        let effectivePixels = isLowDataMode ? min(maxPointSize * min(scale, 1.5), 256) : (maxPointSize * scale)
+        let request = url.map { ThumbnailRequest(url: $0, pixels: effectivePixels) }
         let image = loaded?.request == request ? loaded?.image : nil
         Group {
             if let image = image ?? request.flatMap({ DecodedThumbnails.shared.image(for: $0, allowingPreview: true) }) {
