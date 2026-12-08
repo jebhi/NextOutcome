@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import DesignSystem
+import SharedDomain
 import MarketsPresentation
 
 @main
@@ -17,6 +19,8 @@ struct NextOutcomeApp: App {
             memoryCapacity: 32 * 1024 * 1024,
             diskCapacity: 256 * 1024 * 1024
         )
+        RemoteImageDiskCache.setLowDataModeProvider { LowDataMode.isEnabled }
+        LiveActivityCoordinator.registerBackgroundRefreshAtLaunch()
     }
 
     var body: some Scene {
@@ -35,8 +39,11 @@ struct NextOutcomeApp: App {
 
 private struct WindowLanguage: ViewModifier {
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
+    @AppStorage(LowDataMode.preferenceKey) private var lowDataMode = false
 
     func body(content: Content) -> some View {
-        content.environment(\.locale, language.locale)
+        content
+            .environment(\.locale, language.locale)
+            .environment(\.isLowDataMode, lowDataMode)
     }
 }

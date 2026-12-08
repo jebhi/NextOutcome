@@ -9,13 +9,19 @@ public struct SportsTeamDirectoryProvider: Sendable {
     }
     public func teams(league: String) async throws -> [GameTeam] { try await cache.teams(league: league) }
     public func teams(for event: Event, league: String? = nil) async throws -> [GameTeam] {
-        if let league { return try await cache.teams(league: league) }
+        if let league {
+            let direct = try await cache.teams(league: league)
+            if !direct.isEmpty { return direct }
+        }
         let supplied = Set((event.initialResult?.teams ?? []).compactMap(\.league))
-        if supplied.count == 1, let league = supplied.first { return try await cache.teams(league: league) }
+        if supplied.count == 1, let suppliedLeague = supplied.first {
+            let fromSupplied = try await cache.teams(league: suppliedLeague)
+            if !fromSupplied.isEmpty { return fromSupplied }
+        }
         let tags = Set(event.tags.map(\.id))
         let matches = try await cache.catalogue().filter { tags.contains($0.primaryTagID) }
-        guard matches.count == 1, let league = matches.first else { return [] }
-        return try await cache.teams(league: league.id)
+        guard matches.count == 1, let matchedLeague = matches.first else { return [] }
+        return try await cache.teams(league: matchedLeague.id)
     }
 }
 private actor SportsTeamDirectoryCache {

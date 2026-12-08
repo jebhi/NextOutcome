@@ -8,6 +8,7 @@ private struct HomeNavigationRoot: ViewModifier {
     let politicsHub: PoliticsHubViewModel
     let esportsHub: EsportsHubViewModel
     @Binding var path: NavigationPath
+    let isTabActive: Bool
     @Environment(\.esportsMatchDetailFactory) private var esportsMatchDetailFactory
     @Environment(\.tradeSubmitter) private var tradeSubmitter
     @Environment(\.teamProfileFactory) private var teamProfileFactory
@@ -31,40 +32,40 @@ private struct HomeNavigationRoot: ViewModifier {
                 eventDestination(event)
                     .environment(\.hostedNavigation, nil)
                     .environment(\.registersHomeNavigation, true)
-                    .environment(\.isHomeFeedActive, true)
+                    .environment(\.isHomeFeedActive, isTabActive)
             }
             .navigationDestination(for: MarketNavigationTarget.self) { target in
                 MarketDetailView(target: target)
                     .environment(\.hostedNavigation, nil)
                     .environment(\.registersHomeNavigation, true)
-                    .environment(\.isHomeFeedActive, true)
+                    .environment(\.isHomeFeedActive, isTabActive)
             }
             .navigationDestination(for: MidtermsHubDestination.self) { _ in
                 PoliticsHubView(viewModel: politicsHub)
                     .environment(\.hostedNavigation, nil)
                     .environment(\.registersHomeNavigation, true)
-                    .environment(\.isHomeFeedActive, true)
+                    .environment(\.isHomeFeedActive, isTabActive)
             }
             .navigationDestination(for: CryptoUpDownNavigationTarget.self) { target in
                 LiveWindowDestination(target: target, hubViewModel: cryptoHub,
                                       tradeContext: $tradeContext)
                     .environment(\.hostedNavigation, nil)
                     .environment(\.registersHomeNavigation, true)
-                    .environment(\.isHomeFeedActive, tradeContext == nil && !tradePresented)
+                    .environment(\.isHomeFeedActive, isTabActive && tradeContext == nil && !tradePresented)
             }
             .navigationDestination(for: TeamProfileTarget.self) { target in
                 if let teamProfileFactory {
                     TeamProfileView(viewModel: teamProfileFactory(target))
                         .environment(\.hostedNavigation, nil)
                         .environment(\.registersHomeNavigation, true)
-                        .environment(\.isHomeFeedActive, true)
+                        .environment(\.isHomeFeedActive, isTabActive)
                 }
             }
             .navigationDestination(for: Mover.self) { mover in
                 BreakingEventDestination(mover: mover)
                     .environment(\.hostedNavigation, nil)
                     .environment(\.registersHomeNavigation, true)
-                    .environment(\.isHomeFeedActive, true)
+                    .environment(\.isHomeFeedActive, isTabActive)
             }
             .onChange(of: tradeContext?.id) { _, id in
                 if id != nil { tradePresented = true }
@@ -97,9 +98,10 @@ public extension View {
         cryptoHub: CryptoHubViewModel,
         politicsHub: PoliticsHubViewModel,
         esportsHub: EsportsHubViewModel,
-        path: Binding<NavigationPath>
+        path: Binding<NavigationPath>,
+        isTabActive: Bool = true
     ) -> some View {
         modifier(HomeNavigationRoot(cryptoHub: cryptoHub, politicsHub: politicsHub,
-                                    esportsHub: esportsHub, path: path))
+                                    esportsHub: esportsHub, path: path, isTabActive: isTabActive))
     }
 }

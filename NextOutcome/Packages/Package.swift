@@ -49,7 +49,7 @@ let package = Package(
         ),
         .target(
             name: "MarketsData",
-            dependencies: ["MarketsDomain", "Networking"],
+            dependencies: ["MarketsDomain", "Networking", "SharedDomain"],
             path: "Sources/Modules/Market/MarketsData"
         ),
         .target(
@@ -65,12 +65,12 @@ let package = Package(
         // Orderbook feature (vertical slice + realtime)
         .target(
             name: "OrderbookDomain",
-            dependencies: [],
+            dependencies: ["SharedDomain"],
             path: "Sources/Modules/Orderbook/OrderbookDomain"
         ),
         .target(
             name: "OrderbookData",
-            dependencies: ["OrderbookDomain", "Networking"],
+            dependencies: ["OrderbookDomain", "Networking", "SharedDomain"],
             path: "Sources/Modules/Orderbook/OrderbookData"
         ),
         .target(
@@ -147,7 +147,7 @@ let package = Package(
         ),
         .target(
             name: "LiveActivityData",
-            dependencies: ["LiveActivityDomain"],
+            dependencies: ["LiveActivityDomain", "SharedDomain"],
             path: "Sources/Modules/LiveActivity/LiveActivityData"
         ),
 

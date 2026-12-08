@@ -888,7 +888,7 @@ public final class BTCLiveViewModel {
         let now = currentServerTime ?? Date()
         if let last = points.last, now <= last.date { return }
         points.append(PriceHistoryPoint(date: now, price: price))
-        let cutoff = now.addingTimeInterval(-3600)
+        let cutoff = now.addingTimeInterval(-max(3600, windowInterval))
         points.removeAll { $0.date < cutoff }
         state = .loaded(Array(points.suffix(5000)))
     }

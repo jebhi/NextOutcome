@@ -69,7 +69,7 @@ struct NativeAssetPriceChart: View {
             let baseline = target.map { NSDecimalNumber(decimal: $0).doubleValue }
                 .flatMap { $0.isFinite && $0 > 0 ? $0 : nil }
             let isLive = !closed && !CryptoRealtimeChartProjection.isStale(last: points.last?.date, reference: referenceTime)
-            let rollingSpot = liveDuration != nil && end.timeIntervalSince(start) == 300
+            let rollingSpot = liveDuration != nil
             result = CryptoRealtimeChartProjection.priceConfiguration(
                 start: start, end: end, liveDuration: liveDuration, isLive: isLive,
                 baseline: baseline, baselineLabel: rollingSpot ? "TARGET" : String(localized: "Target"), symbol: symbol)

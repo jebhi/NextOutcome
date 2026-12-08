@@ -29,6 +29,10 @@ public struct CryptoUpDownNavigationTarget: Hashable {
     /// The underlying market, needed to open a `TradeSheet` on quick-bet.
     public let market: Market
     public let commentScope: CommentScope
+    /// Gamma series identifier for rolling non-epoch slugs (e.g. 1h / daily markets).
+    public let seriesID: String?
+    /// Gamma recurrence series slug (e.g. `btc-up-or-down-hourly`).
+    public let recurrence: String?
 
     /// Creates the navigation target.
     public init(
@@ -40,7 +44,9 @@ public struct CryptoUpDownNavigationTarget: Hashable {
         title: String,
         iconURL: URL?,
         market: Market,
-        commentScope: CommentScope? = nil
+        commentScope: CommentScope? = nil,
+        seriesID: String? = nil,
+        recurrence: String? = nil
     ) {
         self.assetID = assetID
         self.eventID = eventID
@@ -51,6 +57,8 @@ public struct CryptoUpDownNavigationTarget: Hashable {
         self.iconURL = iconURL
         self.market = market
         self.commentScope = commentScope ?? .event(id: eventID)
+        self.seriesID = seriesID
+        self.recurrence = recurrence
     }
 
     /// Builds the target for an Up/Down window event, or `nil` when the event has no
@@ -75,7 +83,7 @@ public struct CryptoUpDownNavigationTarget: Hashable {
         self.init(assetID: up.id, eventID: event.id, windowEnd: end, symbol: symbol, windowInterval: interval,
                   title: event.seriesTitle ?? event.title, iconURL: event.imageURL,
                   market: market.contextualized(eventSlug: event.slug, resolutionSource: event.resolutionSource),
-                  commentScope: event.discussionScope)
+                  commentScope: event.discussionScope, seriesID: event.seriesID, recurrence: event.recurrence)
 
     }
 
@@ -95,6 +103,10 @@ public struct CryptoUpDownNavigationTarget: Hashable {
     public var series: ClockGriddedSeries? {
         ClockGriddedSeries(windowSlug: market.slug, windowSeconds: Int(windowInterval))
             ?? market.eventSlug.flatMap { ClockGriddedSeries(windowSlug: $0, windowSeconds: Int(windowInterval)) }
+    }
+
+    public var canRollOver: Bool {
+        series != nil || seriesID != nil || recurrence != nil
     }
 
     /// Ticker symbols for `polymarket.com/api/crypto/*` (the real dollar spot-price feed),

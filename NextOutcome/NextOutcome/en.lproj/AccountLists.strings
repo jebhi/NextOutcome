@@ -65,3 +65,26 @@
 "preview.order.second" = "Target range 4.00%–4.25%";
 "preview.order.detail" = "Buy · Limit $0.42";
 "preview.order.open" = "Open";
+"positions.reset" = "Reset";
+"positions.done" = "Done";
+
+"history.inspect" = "View details";
+"history.detail.title" = "Trade details";
+"history.detail.done" = "Close";
+"history.detail.execution" = "Execution";
+"history.detail.record" = "Record";
+"history.detail.type" = "Contract";
+"history.detail.outcome" = "Outcome";
+"history.detail.avgPrice" = "Average price";
+"history.detail.quantity" = "Quantity";
+"history.detail.amount" = "Total amount";
+"history.detail.time" = "Executed at";
+"history.detail.margin" = "Margin";
+"history.detail.grossPnL" = "Gross P&L";
+"history.detail.fee" = "Fee";
+"history.detail.riskTrigger" = "Risk trigger";
+"history.detail.triggerPrice" = "Trigger price";
+"history.detail.realizedPnL" = "Realized P&L";
+"history.detail.marketKind" = "Market type";
+"history.detail.marketID" = "Market ID";
+"history.detail.recordID" = "Fill ID";

@@ -2,6 +2,7 @@
 //  TeamProfileViewModel.swift
 //  NextOutcome
 //
+//
 
 import Foundation
 import MarketsDomain
@@ -94,7 +95,7 @@ public final class TeamProfileViewModel {
     private func fetchRecord() async -> String? {
         guard let league = target.league else { return nil }
         let teams = (try? await fetchTeams.execute(league: league)) ?? []
-        return teams.first { $0.name.caseInsensitiveCompare(target.name) == .orderedSame }?.record
+        return SportsTeamMatcher.match(label: target.name, league: league, teams: teams)?.record
     }
 
     /// Finds every event with a moneyline market for `teamName`, splitting into the

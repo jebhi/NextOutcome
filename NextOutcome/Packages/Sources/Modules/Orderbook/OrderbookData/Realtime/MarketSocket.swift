@@ -1,6 +1,7 @@
 import Foundation
 import Networking
 import OrderbookDomain
+import SharedDomain
 
 /// One reconnecting connection for every active asset, with dynamic subscriptions.
 public actor MarketSocket: MarketStreaming {
@@ -13,12 +14,13 @@ public actor MarketSocket: MarketStreaming {
     private var ready = false
     private var runner: Task<Void, Never>?
     private var generation = UUID()
+    private var lastActivity = ContinuousClock.now
     public init(url: URL = URL(string: "wss://ws-subscriptions-clob.polymarket.com/ws/market")!,
-                decoder: JSONDecoder = .polymarket) {
+                decoder: JSONDecoder = .makePolymarket()) {
         self.url = url; self.decoder = decoder
     }
     public nonisolated func events(assetID: String) -> AsyncStream<OrderBookEvent> {
-        AsyncStream { continuation in
+        AsyncStream(bufferingPolicy: .bufferingNewest(64)) { continuation in
             let id = UUID()
             continuation.onTermination = { _ in Task { await self.detach(assetID, id: id) } }
             Task { await self.attach(assetID, id: id, continuation: continuation) }
@@ -26,7 +28,10 @@ public actor MarketSocket: MarketStreaming {
     }
     private func attach(_ asset: String, id: UUID, continuation: AsyncStream<OrderBookEvent>.Continuation) async {
         guard cancelled.remove(id) == nil else { return }
-        if case .terminated = continuation.yield(.connectionState(ready ? .live : .connecting)) { return }
+        if case .terminated = continuation.yield(.connectionState(ready ? .live : .connecting)) {
+            cancelled.remove(id)
+            return
+        }
         let newAsset = consumers[asset] == nil
         consumers[asset, default: [:]][id] = continuation
         if runner == nil {
@@ -39,7 +44,11 @@ public actor MarketSocket: MarketStreaming {
         }
     }
     private func detach(_ asset: String, id: UUID) async {
-        guard consumers[asset]?[id] != nil else { cancelled.insert(id); return }
+        guard consumers[asset]?[id] != nil else {
+            if cancelled.count > 256 { cancelled.removeAll(keepingCapacity: false) }
+            cancelled.insert(id)
+            return
+        }
         consumers[asset]?[id] = nil
         guard consumers[asset]?.isEmpty == true else { return }
         consumers[asset] = nil
@@ -56,13 +65,14 @@ public actor MarketSocket: MarketStreaming {
         var attempt = 0
         while !Task.isCancelled && generation == current && !consumers.isEmpty {
             let connection = session.webSocketTask(with: url)
-            socket = connection; ready = false; connection.resume()
+            socket = connection; ready = false; lastActivity = .now; connection.resume()
             var heartbeat: Task<Void, Never>?
             do {
                 let initial = Set(consumers.keys)
                 try await send(connection, assets: Array(initial), operation: nil)
                 guard generation == current && !Task.isCancelled else { break }
                 ready = true
+                lastActivity = .now
                 let desired = Set(consumers.keys)
                 if !desired.subtracting(initial).isEmpty {
                     try await send(connection, assets: Array(desired.subtracting(initial)), operation: "subscribe")
@@ -71,10 +81,14 @@ public actor MarketSocket: MarketStreaming {
                     try await send(connection, assets: Array(initial.subtracting(desired)), operation: "unsubscribe")
                 }
                 broadcast(.connectionState(.live))
-                heartbeat = Task {
+                heartbeat = Task { [weak self] in
                     do {
                         while !Task.isCancelled {
-                            try await Task.sleep(nanoseconds: 10_000_000_000)
+                            try await Task.sleep(for: LowDataPolicy.marketSocketHeartbeat)
+                            if let self, await self.isStale() {
+                                connection.cancel(with: .goingAway, reason: nil)
+                                return
+                            }
                             try await connection.send(.string("PING"))
                         }
                     } catch {
@@ -85,6 +99,7 @@ public actor MarketSocket: MarketStreaming {
                     let message = try await connection.receive()
                     guard generation == current else { break }
                     attempt = 0
+                    lastActivity = .now
                     let data: Data
                     switch message {
                     case .data(let value): data = value
@@ -101,9 +116,13 @@ public actor MarketSocket: MarketStreaming {
             heartbeat?.cancel(); connection.cancel(with: .goingAway, reason: nil)
             guard generation == current && !Task.isCancelled else { break }
             ready = false; socket = nil; attempt += 1
-            let delay = min(30.0, 0.5 * pow(2, Double(min(attempt - 1, 6))))
+            let base = min(30.0, 0.5 * pow(2, Double(min(attempt - 1, 6))))
+            let delay = base * Double.random(in: 0.75...1.25)
             try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
         }
+    }
+    private func isStale() -> Bool {
+        ContinuousClock.now - lastActivity > LowDataPolicy.marketSocketStaleTimeout
     }
     private func send(_ connection: URLSessionWebSocketTask, assets: [String], operation: String?) async throws {
         guard !assets.isEmpty else { return }
@@ -117,11 +136,20 @@ public actor MarketSocket: MarketStreaming {
         for subscribers in consumers.values { for continuation in subscribers.values { continuation.yield(event) } }
     }
     /// New price_change frames contain changes for several assets: route before reducing.
-    static func decode(_ data: Data, decoder: JSONDecoder = .polymarket) -> [(String, OrderBookEvent)] {
+    static func decode(_ data: Data, decoder: JSONDecoder = .makePolymarket()) -> [(String, OrderBookEvent)] {
+        guard let firstByte = data.first(where: { $0 != 0x20 && $0 != 0x0A && $0 != 0x0D && $0 != 0x09 }) else {
+            return []
+        }
         let messages: [MarketMessageDTO]
-        if let batch = try? decoder.decode([MarketMessageDTO].self, from: data) { messages = batch }
-        else if let single = try? decoder.decode(MarketMessageDTO.self, from: data) { messages = [single] }
-        else { return [] }
+        if firstByte == 0x5B { // '['
+            guard let batch = try? decoder.decode([MarketMessageDTO].self, from: data) else { return [] }
+            messages = batch
+        } else if firstByte == 0x7B { // '{'
+            guard let single = try? decoder.decode(MarketMessageDTO.self, from: data) else { return [] }
+            messages = [single]
+        } else {
+            return []
+        }
         return messages.flatMap { message in
             if message.eventType == "price_change", let changes = message.priceChanges {
                 let grouped = Dictionary(grouping: changes.compactMap { change -> (String, LevelChange)? in

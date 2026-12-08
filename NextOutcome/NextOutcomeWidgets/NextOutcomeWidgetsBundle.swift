@@ -29,9 +29,6 @@ struct MarketLiveActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.trailing) {
                     MarketActivityRegionView(.expandedTrailing, context: render)
                 }
-                DynamicIslandExpandedRegion(.center) {
-                    MarketActivityRegionView(.expandedCenter, context: render)
-                }
                 DynamicIslandExpandedRegion(.bottom) {
                     MarketActivityRegionView(.expandedBottom, context: render)
                 }

@@ -361,14 +361,14 @@ struct LiveWindowDestination: View {
             if currentViewModel == nil, let btcLiveFactory {
                 currentViewModel = makeLiveViewModel(for: currentTarget, factory: btcLiveFactory)
             }
-            if canRunLiveTasks, currentViewModel?.hasWindowClosed == true, currentTarget.series != nil, !isAdvancing {
+            if canRunLiveTasks, currentViewModel?.hasWindowClosed == true, currentTarget.canRollOver, !isAdvancing {
                 requestNextWindow(referenceTime: currentViewModel?.estimatedServerTime)
             }
         }
         .onChange(of: canRunLiveTasks) { _, active in
             if !active {
                 cancelReplacement()
-            } else if currentViewModel?.hasWindowClosed == true, currentTarget.series != nil, !isAdvancing {
+            } else if currentViewModel?.hasWindowClosed == true, currentTarget.canRollOver, !isAdvancing {
                 requestNextWindow(referenceTime: currentViewModel?.estimatedServerTime)
             }
         }

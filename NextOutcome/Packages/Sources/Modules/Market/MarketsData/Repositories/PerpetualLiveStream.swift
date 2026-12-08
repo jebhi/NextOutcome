@@ -1,5 +1,6 @@
 import Foundation
 import MarketsDomain
+import SharedDomain
 
 /// One shared public socket for live chart observers, with REST ticker snapshots for list recovery.
 public actor PerpetualLiveStream: PerpetualStreaming {
@@ -90,7 +91,7 @@ public actor PerpetualLiveStream: PerpetualStreaming {
                     guard !Task.isCancelled && current == generation else { return }
                     merge(quotes)
                 } catch { if Task.isCancelled { return } }
-                do { try await Task.sleep(nanoseconds: 20_000_000_000) } catch { return }
+                do { try await Task.sleep(for: LowDataPolicy.perpetualPollInterval) } catch { return }
             }
         }
     }
@@ -122,7 +123,7 @@ public actor PerpetualLiveStream: PerpetualStreaming {
         guard !browseContinuations.isEmpty, browseTask == nil else { return }
         let current = browseGeneration
         browseTask = Task {
-            do { try await Task.sleep(for: Self.browseInterval) } catch { return }
+            do { try await Task.sleep(for: LowDataPolicy.perpetualBrowseInterval) } catch { return }
             guard !Task.isCancelled, current == browseGeneration else { return }
             publishBrowse()
         }
@@ -149,7 +150,10 @@ public actor PerpetualLiveStream: PerpetualStreaming {
         } else { await syncSubscriptions() }
     }
     private var desiredChannels: Set<String> {
-        Set(observers.values.flatMap { ["tickers::\($0.instrumentID)", "trades::\($0.instrumentID)"] })
+        if LowDataPolicy.isLowData {
+            return Set(observers.values.map { "tickers::\($0.instrumentID)" })
+        }
+        return Set(observers.values.flatMap { ["tickers::\($0.instrumentID)", "trades::\($0.instrumentID)"] })
     }
     private func syncSubscriptions() async {
         guard let socket else { return }
@@ -175,7 +179,7 @@ public actor PerpetualLiveStream: PerpetualStreaming {
                 heartbeat = Task {
                     do {
                         while !Task.isCancelled {
-                            try await Task.sleep(nanoseconds: 10_000_000_000)
+                            try await Task.sleep(for: LowDataPolicy.perpetualHeartbeat)
                             try await connection.ping()
                         }
                     } catch { if !Task.isCancelled { connection.close() } }

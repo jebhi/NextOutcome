@@ -593,3 +593,5 @@
 "Track in Dynamic Island" = "灵动岛实时追踪";
 "Stop Live Activity" = "停止灵动岛追踪";
 "Auto-track trades in Dynamic Island" = "下单自动开启灵动岛追踪";
+"Low Data Mode" = "低数据量模式";
+"Reduces live price and probability update frequency, background refreshes, tab preloading, and image resolution to save data." = "降低实时价格与概率刷新频率、后台刷新、邻页预加载及图片分辨率，大幅减少流量消耗。";

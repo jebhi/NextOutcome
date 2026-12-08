@@ -65,3 +65,26 @@
 "preview.order.second" = "目标区间 4.00%–4.25%";
 "preview.order.detail" = "买入 · 限价 $0.42";
 "preview.order.open" = "未成交";
+"positions.reset" = "重置";
+"positions.done" = "完成";
+
+"history.inspect" = "查看详情";
+"history.detail.title" = "成交详情";
+"history.detail.done" = "关闭";
+"history.detail.execution" = "成交信息";
+"history.detail.record" = "记录信息";
+"history.detail.type" = "合约方向";
+"history.detail.outcome" = "方向 / 结果";
+"history.detail.avgPrice" = "成交均价";
+"history.detail.quantity" = "成交数量";
+"history.detail.amount" = "成交金额";
+"history.detail.time" = "成交时间";
+"history.detail.margin" = "保证金";
+"history.detail.grossPnL" = "毛盈亏";
+"history.detail.fee" = "手续费";
+"history.detail.riskTrigger" = "触发类型";
+"history.detail.triggerPrice" = "触发价格";
+"history.detail.realizedPnL" = "已实现盈亏";
+"history.detail.marketKind" = "市场类型";
+"history.detail.marketID" = "市场 ID";
+"history.detail.recordID" = "记录编号";

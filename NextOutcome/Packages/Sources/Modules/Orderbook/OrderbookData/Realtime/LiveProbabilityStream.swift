@@ -1,5 +1,6 @@
 import Foundation
 import OrderbookDomain
+import SharedDomain
 
 /// Reconciles one shared book per visible token; releases it when the last observer leaves.
 public actor LiveProbabilityStream: ProbabilityStreaming {
@@ -66,8 +67,8 @@ public actor LiveProbabilityStream: ProbabilityStreaming {
         }
         feeds[asset]?.seedTask = Task { [repository] in
             // Let MarketSocket's initial WebSocket book snapshot arrive first; only fall back
-            // to REST GET /book if no WS snapshot arrives within 2.5s.
-            do { try await Task.sleep(for: .milliseconds(2500)) } catch { return }
+            // to REST GET /book if no WS snapshot arrives within the fallback window.
+            do { try await Task.sleep(for: LowDataPolicy.bookFallbackDelay) } catch { return }
             guard !Task.isCancelled else { return }
             guard let book = try? await repository.book(assetID: asset), !Task.isCancelled else { return }
             self.seed(book, asset: asset, generation: generation)

@@ -58,7 +58,8 @@ actor EventPageCache {
 
     private func cachedPage(for key: String) -> Page<Event>? {
         guard let entry = entries[key] else { return nil }
-        guard now().timeIntervalSince(entry.storedAt) < ttl else {
+        let effectiveTTL = max(ttl, LowDataPolicy.eventPageCacheTTL)
+        guard now().timeIntervalSince(entry.storedAt) < effectiveTTL else {
             entries.removeValue(forKey: key)
             return nil
         }

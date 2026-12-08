@@ -6,28 +6,30 @@ import Foundation
 /// stale date tells the system when to flag the content (`context.isStale`) so a frozen
 /// quote is never shown as current. Values are project choices, not platform constants.
 public enum ActivityFreshness {
-    public static func staleInterval(for kind: MarketActivityAttributes.Kind, phase: MarketActivityState.Phase) -> TimeInterval? {
+    public static func staleInterval(for kind: MarketActivityAttributes.Kind, phase: MarketActivityState.Phase, lowDataMode: Bool = false) -> TimeInterval? {
+        let base: TimeInterval?
         switch (kind, phase) {
-        case (_, .resolved), (_, .unavailable): nil
-        case (.upDown, .live), (.upDown, .awaitingResult): 20
-        case (.upDown, .upcoming): 60
-        case (.sports, .live), (.sports, .awaitingResult): 120
-        case (.sports, .upcoming): 900
-        case (.event, _): 900
+        case (_, .resolved), (_, .unavailable): base = nil
+        case (.upDown, .live), (.upDown, .awaitingResult): base = 20
+        case (.upDown, .upcoming): base = 60
+        case (.sports, .live), (.sports, .awaitingResult): base = 120
+        case (.sports, .upcoming): base = 900
+        case (.event, _): base = 900
         }
+        return base.map { lowDataMode ? $0 * 2 : $0 }
     }
 
     /// Minimum spacing between two updates of the same activity.
-    public static func minimumUpdateInterval(for kind: MarketActivityAttributes.Kind) -> TimeInterval {
+    public static func minimumUpdateInterval(for kind: MarketActivityAttributes.Kind, lowDataMode: Bool = false) -> TimeInterval {
         switch kind {
-        case .upDown: 1
-        case .sports: 2
-        case .event: 5
+        case .upDown: lowDataMode ? 5 : 1
+        case .sports: lowDataMode ? 10 : 2
+        case .event: lowDataMode ? 20 : 5
         }
     }
 
-    public static func staleDate(for kind: MarketActivityAttributes.Kind, state: MarketActivityState) -> Date? {
-        staleInterval(for: kind, phase: state.phase).map { state.updatedAt.addingTimeInterval($0) }
+    public static func staleDate(for kind: MarketActivityAttributes.Kind, state: MarketActivityState, lowDataMode: Bool = false) -> Date? {
+        staleInterval(for: kind, phase: state.phase, lowDataMode: lowDataMode).map { state.updatedAt.addingTimeInterval($0) }
     }
 }
 

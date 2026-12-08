@@ -1,0 +1,76 @@
+name: iOS Unsigned Build (macOS-26)
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: "Xcode build configuration"
+        required: true
+        default: "Release"
+        type: choice
+        options:
+          - Release
+          - Debug
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/ios-build.yml"
+      - "NextOutcome/**"
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Inspect Xcode and iOS SDK
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          XCODE_26=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$XCODE_26" ]; then
+            sudo xcode-select -s "$XCODE_26"
+          fi
+          xcodebuild -version
+          swift --version
+          xcodebuild -showsdks
+      - name: Build unsigned iOS archive
+        env:
+          BUILD_CONFIG: ${{ inputs.configuration || 'Release' }}
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project NextOutcome/NextOutcome.xcodeproj \
+            -scheme NextOutcome \
+            -configuration "$BUILD_CONFIG" \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/NextOutcome.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            | tee "$RUNNER_TEMP/xcodebuild.log"
+      - name: Package and inspect unsigned IPA
+        run: |
+          APP_PATH="$RUNNER_TEMP/NextOutcome.xcarchive/Products/Applications/NextOutcome.app"
+          test -d "$APP_PATH"
+          echo "=== App bundle contents ==="
+          ls -la "$APP_PATH"
+          echo "=== Code signature check ==="
+          codesign -dv "$APP_PATH" 2>&1 || echo "Confirmed: unsigned app bundle (cannot be directly installed without signing)"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -r -y "$RUNNER_TEMP/NextOutcome-unsigned.ipa" Payload)
+          ls -lh "$RUNNER_TEMP/NextOutcome-unsigned.ipa"
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NextOutcome-unsigned-ipa
+          path: ${{ runner.temp }}/NextOutcome-unsigned.ipa
+          if-no-files-found: error
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore

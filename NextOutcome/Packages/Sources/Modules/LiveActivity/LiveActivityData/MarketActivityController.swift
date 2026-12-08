@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import LiveActivityDomain
+import SharedDomain
 #if canImport(ActivityKit) && os(iOS)
 import ActivityKit
 #endif
@@ -76,7 +77,7 @@ public final class MarketActivityController {
         let kind = activity.attributes.kind
         let now = Date()
         if let last = lastSent[trackingID], last.phase == state.phase {
-            let wait = ActivityFreshness.minimumUpdateInterval(for: kind) - now.timeIntervalSince(last.date)
+            let wait = ActivityFreshness.minimumUpdateInterval(for: kind, lowDataMode: LowDataMode.isEnabled) - now.timeIntervalSince(last.date)
             if wait > 0 {
                 pending[trackingID] = state
                 guard flushTasks[trackingID] == nil else { return }
@@ -150,7 +151,7 @@ public final class MarketActivityController {
     }
 
     private func content(_ state: MarketActivityState, kind: MarketActivityAttributes.Kind) -> ActivityContent<MarketActivityState> {
-        ActivityContent(state: state, staleDate: ActivityFreshness.staleDate(for: kind, state: state),
+        ActivityContent(state: state, staleDate: ActivityFreshness.staleDate(for: kind, state: state, lowDataMode: LowDataMode.isEnabled),
                         relevanceScore: Self.relevance(kind: kind, phase: state.phase))
     }
 

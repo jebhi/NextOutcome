@@ -18,7 +18,10 @@ public enum HomeCardKind: Equatable {
     case standard
 
     /// Tag slugs/labels that mark an event as crypto.
-    private static let cryptoTags: Set<String> = ["crypto", "bitcoin", "btc", "ethereum"]
+    private static let cryptoTags: Set<String> = [
+        "crypto", "bitcoin", "btc", "ethereum", "eth", "solana", "sol",
+        "xrp", "dogecoin", "doge", "bnb", "up-or-down", "crypto-prices"
+    ]
     /// Tag slugs/labels that mark an event as breaking news.
     private static let newsTags: Set<String> = ["breaking", "news"]
     /// Tag slugs/labels that mark an event as sports.
@@ -67,7 +70,10 @@ public enum HomeCardKind: Equatable {
         defer { Perf.renderPath.endInterval(Perf.classifyCard, signpost) }
         #endif
         let slugs = tagSlugs(event)
-        if let first = event.markets.first, isUpDown(first), !slugs.isDisjoint(with: cryptoTags) {
+        if let first = event.markets.first, isUpDown(first),
+           (!slugs.isDisjoint(with: cryptoTags)
+            || first.cryptoMarketConfig != nil
+            || RecurrenceCadence(seriesSlug: event.recurrence) != nil) {
             return .liveUpDown
         }
         if event.markets.count == 1, event.imageURL != nil,

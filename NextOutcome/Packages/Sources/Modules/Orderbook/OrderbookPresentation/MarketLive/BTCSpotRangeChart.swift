@@ -245,8 +245,8 @@ private struct SpotRangeChartContent: View {
     }
 
     @ViewBuilder private var sizedPlot: some View {
-        if model.chartMode == .price, displayedRange == .realtime, model.windowEnd.timeIntervalSince(model.windowStart) == 300 {
-            // Keep the axis strip and the price surface in proportion across phone widths.
+        if model.chartMode == .price, displayedRange == .realtime {
+            // Keep the axis strip and the price surface in proportion across all Up/Down cadences.
             Color.clear.aspectRatio(1 / 0.70, contentMode: .fit)
                 .frame(maxHeight: 300).overlay { plot.id(model.chartMode) }
         } else {
@@ -410,7 +410,8 @@ private struct SpotRangeChartContent: View {
     private func liveCandles(for range: CryptoChartRange) -> [Candle] {
         if range == .window { return model.candles.filter { $0.start >= model.windowStart && $0.start <= model.windowEnd } }
         guard let latest = model.candles.last else { return [] }
-        return model.candles.filter { $0.start >= latest.start.addingTimeInterval(-3600) }
+        let span = max(3600, model.windowEnd.timeIntervalSince(model.windowStart))
+        return model.candles.filter { $0.start >= latest.start.addingTimeInterval(-span) }
     }
     private var pending: some View {
         Text("Waiting for price data").font(.caption).foregroundStyle(DSColor.textSecondary)

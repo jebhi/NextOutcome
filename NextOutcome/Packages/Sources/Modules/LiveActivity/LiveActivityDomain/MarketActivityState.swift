@@ -163,8 +163,16 @@ public struct EventActivityState: Codable, Hashable, Sendable {
     /// titles smoothly glide left and right on each live update.
     public var titleScrollEnd: Bool
 
-    public static let maxOutcomes = 3
+    public static let maxOutcomes = 4
     public static let maxHistory = 32
+
+    public static func sortedDescending(_ outcomes: [EventOutcomeLine]) -> [EventOutcomeLine] {
+        outcomes.sorted { lhs, rhs in
+            let lc = lhs.chance.flatMap { $0.isFinite ? $0 : nil } ?? -1
+            let rc = rhs.chance.flatMap { $0.isFinite ? $0 : nil } ?? -1
+            return lc > rc
+        }
+    }
 
     public init(
         outcomes: [EventOutcomeLine],
@@ -173,7 +181,7 @@ public struct EventActivityState: Codable, Hashable, Sendable {
         history: [Double],
         titleScrollEnd: Bool = false
     ) {
-        self.outcomes = Array(outcomes.prefix(Self.maxOutcomes))
+        self.outcomes = Array(Self.sortedDescending(outcomes).prefix(Self.maxOutcomes))
         self.endDate = endDate
         self.winnerLabel = winnerLabel
         self.history = Array(history.suffix(Self.maxHistory))
@@ -186,7 +194,8 @@ public struct EventActivityState: Codable, Hashable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.outcomes = Array((try container.decode([EventOutcomeLine].self, forKey: .outcomes)).prefix(Self.maxOutcomes))
+        let decodedOutcomes = try container.decode([EventOutcomeLine].self, forKey: .outcomes)
+        self.outcomes = Array(Self.sortedDescending(decodedOutcomes).prefix(Self.maxOutcomes))
         self.endDate = try container.decodeIfPresent(Date.self, forKey: .endDate)
         self.winnerLabel = try container.decodeIfPresent(String.self, forKey: .winnerLabel)
         self.history = Array((try container.decode([Double].self, forKey: .history)).suffix(Self.maxHistory))
