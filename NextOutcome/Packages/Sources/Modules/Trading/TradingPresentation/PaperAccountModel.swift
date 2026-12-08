@@ -18,7 +18,7 @@ public final class PaperAccountModel {
     public var errorMessage: String?
     private let engine: any PaperTrading
     public init(engine: any PaperTrading) { self.engine = engine }
-    deinit { riskTask?.cancel() }
+    isolated deinit { riskTask?.cancel() }
     public func observe() async {
         guard !isObserving else { return }
         isObserving = true
