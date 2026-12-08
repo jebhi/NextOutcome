@@ -273,7 +273,7 @@ public struct SportsHubView: View {
             if let filteredSports {
                 let open = filteredSports.filter { viewModel.results[$0.id]?.ended != true }
                 ForEach(viewModel.liveSort.apply(to: open)) { event in
-                    HomeCard(event: event, kindOverride: .game, result: viewModel.results[event.id])
+                    HomeCard(event: event, result: viewModel.results[event.id])
                 }
                 if open.isEmpty { StateView(.empty).padding(.top, DSLayout.spacingXLarge) }
             } else if sportsFilterFailed {

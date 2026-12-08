@@ -78,9 +78,11 @@ public actor PaperTradingEngine: PaperTrading {
         try commit(next)
     }
     public func processPerpetualRisk(marks: [PaperPerpetualMark]) throws -> [PaperFill] {
+        guard !marks.isEmpty else { return [] }
         let now = Date()
-        for mark in marks { guard mark.isFresh(at: now) else { throw PaperTradingError.staleQuote } }
-        let current = marks.filter { $0.timestamp >= (lastRiskTimestamp[$0.assetID] ?? .distantPast) }
+        let fresh = marks.filter { $0.isFresh(at: now) }
+        guard !fresh.isEmpty else { throw PaperTradingError.staleQuote }
+        let current = fresh.filter { $0.timestamp >= (lastRiskTimestamp[$0.assetID] ?? .distantPast) }
         guard !current.isEmpty else { return [] }
         let (next, fills) = try PaperPerpetualLedger.processRisk(load(), marks: current, now: now)
         if !fills.isEmpty { try commit(next) }
@@ -93,13 +95,24 @@ public actor PaperTradingEngine: PaperTrading {
             if assets.insert(position.instrument.assetID).inserted { instruments.append(position.instrument) }
         }
         var marks: [PaperPerpetualMark] = []; var failure: Error?
-        for instrument in instruments {
-            guard !Task.isCancelled else { throw CancellationError() }
-            do {
-                let quote = try await self.quote(instrument: instrument, action: .sell)
-                guard let price = quote.indicativePrice, price > 0 else { throw PaperTradingError.invalidQuote }
-                marks.append(.init(assetID: instrument.assetID, price: price, timestamp: quote.timestamp))
-            } catch { failure = error }
+        await withTaskGroup(of: Result<PaperPerpetualMark, Error>.self) { group in
+            for instrument in instruments {
+                group.addTask { [self] in
+                    do {
+                        let quote = try await self.quote(instrument: instrument, action: .sell)
+                        guard let price = quote.indicativePrice, price > 0 else { throw PaperTradingError.invalidQuote }
+                        return .success(.init(assetID: instrument.assetID, price: price, timestamp: quote.timestamp))
+                    } catch {
+                        return .failure(error)
+                    }
+                }
+            }
+            for await result in group {
+                switch result {
+                case .success(let mark): marks.append(mark)
+                case .failure(let error): failure = error
+                }
+            }
         }
         guard !Task.isCancelled else { throw CancellationError() }
         if !marks.isEmpty { _ = try processPerpetualRisk(marks: marks) }
@@ -141,11 +154,22 @@ public actor PaperTradingEngine: PaperTrading {
     }
     private func attach(_ id: UUID, _ observer: AsyncStream<PaperAccountSnapshot>.Continuation) {
         guard cancelled.remove(id) == nil else { return }
-        guard let snapshot = try? load() else { observer.finish(); return }
-        if case .terminated = observer.yield(snapshot) { return }
+        guard let snapshot = try? load() else {
+            observers[id] = observer
+            observer.finish()
+            observers.removeValue(forKey: id)
+            return
+        }
+        if case .terminated = observer.yield(snapshot) {
+            cancelled.remove(id)
+            return
+        }
         observers[id] = observer
     }
     private func detach(_ id: UUID) {
-        if observers.removeValue(forKey: id) == nil { cancelled.insert(id) }
+        if observers.removeValue(forKey: id) == nil {
+            if cancelled.count > 256 { cancelled.removeAll(keepingCapacity: false) }
+            cancelled.insert(id)
+        }
     }
 }

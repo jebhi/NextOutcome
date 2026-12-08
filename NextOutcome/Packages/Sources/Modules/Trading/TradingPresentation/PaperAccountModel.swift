@@ -18,13 +18,14 @@ public final class PaperAccountModel {
     public var errorMessage: String?
     private let engine: any PaperTrading
     public init(engine: any PaperTrading) { self.engine = engine }
+    deinit { riskTask?.cancel() }
     public func observe() async {
         guard !isObserving else { return }
         isObserving = true
         defer { isObserving = false; riskTask?.cancel(); riskTask = nil }
         await reload()
         guard !Task.isCancelled else { return }
-        if isActive { riskTask = Task { await self.monitorPerpetualRisk() } }
+        if isActive { riskTask = Task { [weak self] in await self?.monitorPerpetualRisk() } }
         await observeSnapshots()
     }
     private func observeSnapshots() async {
@@ -37,7 +38,7 @@ public final class PaperAccountModel {
     public func setActive(_ active: Bool) {
         isActive = active
         if !active { riskTask?.cancel(); riskTask = nil }
-        else if isObserving, riskTask == nil { riskTask = Task { await self.monitorPerpetualRisk() } }
+        else if isObserving, riskTask == nil { riskTask = Task { [weak self] in await self?.monitorPerpetualRisk() } }
     }
     private func monitorPerpetualRisk() async {
         while !Task.isCancelled {
@@ -57,8 +58,10 @@ public final class PaperAccountModel {
     public func processPerpetualMarks(_ values: [PaperPerpetualMark]) async {
         guard isActive else { return }
         do {
-            _ = try await engine.processPerpetualRisk(marks: values)
-            account = try await engine.snapshot()
+            let fills = try await engine.processPerpetualRisk(marks: values)
+            if !fills.isEmpty {
+                account = try await engine.snapshot()
+            }
             applyPerpetualMarks(values)
             riskMonitoringMessage = nil
         } catch { riskMonitoringMessage = error.localizedDescription }

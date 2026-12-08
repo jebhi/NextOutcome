@@ -13,6 +13,13 @@ import DesignSystem
 struct MapView: View {
     /// The country pills to place on the globe.
     let countries: [GlobeCountry]
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isHomeFeedActive) private var isHomeFeedActive
+    @State private var isVisible = false
+
+    private var isAnimating: Bool {
+        scenePhase == .active && isHomeFeedActive && isVisible
+    }
 
     var body: some View {
         Group {
@@ -21,9 +28,10 @@ struct MapView: View {
                 ContentUnavailableView("No odds yet", systemImage: "globe")
                     .frame(height: 360)
             } else {
-                GlobeSceneView(countries: countries)
+                GlobeSceneView(countries: countries, isActive: isAnimating)
                     .frame(height: 360)
                     .frame(maxWidth: .infinity)
+                    .onScrollVisibilityChange(threshold: 0.01) { isVisible = $0 }
             }
             #else
             Color.clear.frame(height: 360)
@@ -42,9 +50,11 @@ import UIKit
 struct GlobeSceneView: UIViewRepresentable {
     /// The country pills to render on the sphere.
     let countries: [GlobeCountry]
+    var isActive: Bool = true
 
     /// The sphere radius in scene units.
     private static let radius: CGFloat = 1.5
+    @MainActor private static var cachedDotTexture: UIImage?
 
     /// Creates the coordinator that owns pan-gesture state.
     func makeCoordinator() -> Coordinator { Coordinator() }
@@ -56,7 +66,8 @@ struct GlobeSceneView: UIViewRepresentable {
         view.antialiasingMode = .multisampling4X
         view.scene = makeScene()
         view.pointOfView = view.scene?.rootNode.childNode(withName: "camera", recursively: false)
-        view.rendersContinuously = true
+        view.rendersContinuously = false
+        view.isPlaying = isActive
 
         let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handlePan(_:)))
         view.addGestureRecognizer(pan)
@@ -66,6 +77,9 @@ struct GlobeSceneView: UIViewRepresentable {
 
     /// Rebuilds the pill nodes only when the set of countries changes (tracked by signature).
     func updateUIView(_ view: SCNView, context: Context) {
+        if view.isPlaying != isActive {
+            view.isPlaying = isActive
+        }
         guard let globe = view.scene?.rootNode.childNode(withName: "globe", recursively: false) else { return }
         context.coordinator.globe = globe
         // Rebuild pills when the country set changes.
@@ -74,6 +88,16 @@ struct GlobeSceneView: UIViewRepresentable {
         context.coordinator.pillSignature = signature
         globe.childNode(withName: "pills", recursively: false)?.removeFromParentNode()
         globe.addChildNode(makePills())
+    }
+
+    static func dismantleUIView(_ view: SCNView, coordinator: Coordinator) {
+        view.isPlaying = false
+        view.scene?.rootNode.enumerateChildNodes { node, _ in
+            node.removeAllActions()
+        }
+        view.pointOfView = nil
+        view.scene = nil
+        coordinator.globe = nil
     }
 
     // MARK: scene
@@ -136,11 +160,16 @@ struct GlobeSceneView: UIViewRepresentable {
     /// - Parameter size: The texture width in pixels (height is half, as equirectangular
     ///   textures are 2:1).
     /// - Returns: The dotted globe emission texture.
+    @MainActor
     static func dotTexture(size: Int = 2048) -> UIImage {
+        if size == 2048, let cached = cachedDotTexture { return cached }
         let s = CGSize(width: size, height: size / 2)
         let step = CGFloat(size) / 128 // ~128 dots across the equator
         let dot = step * 0.42
-        return UIGraphicsImageRenderer(size: s).image { ctx in
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: s, format: format).image { ctx in
             // Very nearly black: the camera renders HDR and converts to sRGB on the way out,
             // which lifts dark values noticeably, so an ocean that looks right in the texture
             // reads as pale slate on screen.
@@ -178,6 +207,8 @@ struct GlobeSceneView: UIViewRepresentable {
                 y += step
             }
         }
+        if size == 2048 { cachedDotTexture = image }
+        return image
     }
 
     // MARK: pills

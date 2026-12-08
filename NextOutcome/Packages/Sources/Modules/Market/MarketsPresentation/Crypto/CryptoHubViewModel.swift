@@ -139,12 +139,28 @@ public final class CryptoHubViewModel {
     /// - Returns: A target for the next window, or `nil` if there isn't one to move to.
     public func nextWindow(after target: CryptoUpDownNavigationTarget, referenceTime: Date? = nil) async -> CryptoUpDownNavigationTarget? {
         guard !Task.isCancelled else { return nil }
-        guard let series = target.series else { return nil }
-        guard let event = await fetchLiveWindow.execute(series: series, now: referenceTime ?? now()) else { return nil }
-        // Tapped a moment before the boundary: the live window is still the one on screen,
-        // and "advancing" into it would look like a refresh that did nothing.
-        guard !Task.isCancelled, event.id != target.eventID else { return nil }
-        return CryptoUpDownNavigationTarget(event: event)
+        let queryTime = referenceTime ?? now()
+        if let series = target.series {
+            guard let event = await fetchLiveWindow.execute(series: series, now: queryTime) else { return nil }
+            guard !Task.isCancelled, event.id != target.eventID else { return nil }
+            return CryptoUpDownNavigationTarget(event: event)
+        }
+        // Fallback for non-epoch slugs (e.g. 1h / daily human-readable slugs):
+        // find the next live window matching the same seriesID, recurrence, or (symbol + cadence).
+        let candidates = (try? await fetchLiveWindow.currentCryptoWindows(at: queryTime)) ?? []
+        guard !Task.isCancelled else { return nil }
+        let matching = candidates.compactMap { event -> (event: Event, nextTarget: CryptoUpDownNavigationTarget)? in
+            guard event.id != target.eventID,
+                  let candidate = CryptoUpDownNavigationTarget(event: event),
+                  candidate.windowEnd > queryTime else { return nil }
+            if let sid = target.seriesID, event.seriesID == sid { return (event, candidate) }
+            if let rec = target.recurrence, event.recurrence == rec { return (event, candidate) }
+            if candidate.symbol == target.symbol, abs(candidate.windowInterval - target.windowInterval) <= 1 {
+                return (event, candidate)
+            }
+            return nil
+        }
+        return matching.min(by: { $0.nextTarget.windowEnd < $1.nextTarget.windowEnd })?.nextTarget
     }
 
     /// When the current window closes and the pinned card should be re-fetched.
