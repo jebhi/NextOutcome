@@ -62,10 +62,10 @@ jobs:
           (cd "$RUNNER_TEMP/ipa" && zip -r -y "$RUNNER_TEMP/NextOutcome-unsigned.ipa" Payload)
           ls -lh "$RUNNER_TEMP/NextOutcome-unsigned.ipa"
       - name: Upload unsigned IPA artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: NextOutcome-unsigned-ipa
           path: ${{ runner.temp }}/NextOutcome-unsigned.ipa
+          archive: false
           if-no-files-found: error
       - name: Upload build log
         if: always()
